@@ -24,7 +24,12 @@ export async function getCategories(): Promise<Category[]> {
       return FALLBACK_CATEGORIES;
     }
 
-    return data as Category[];
+    const categories = data as Category[];
+    const fuelCategory = FALLBACK_CATEGORIES.find((category) => category.slug === "gas-stations");
+
+    return fuelCategory && !categories.some((category) => category.slug === fuelCategory.slug)
+      ? [...categories, fuelCategory]
+      : categories;
   } catch {
     return FALLBACK_CATEGORIES;
   }

@@ -25,10 +25,12 @@ export function PlaceCard({ place, compact = false }: PlaceCardProps) {
         />
 
         {/* Rating Badge */}
-        <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-slate-900/80 px-2 py-0.5 text-xs font-bold text-amber-300 backdrop-blur-md shadow-xs">
-          <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
-          <span>{place.rating.toFixed(1)}</span>
-        </div>
+        {place.rating > 0 && (
+          <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-slate-900/80 px-2 py-0.5 text-xs font-bold text-amber-300 backdrop-blur-md shadow-xs">
+            <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
+            <span>{place.rating.toFixed(1)}</span>
+          </div>
+        )}
 
         {/* Category Badge */}
         {place.category && (
@@ -43,6 +45,16 @@ export function PlaceCard({ place, compact = false }: PlaceCardProps) {
             {place.crowd_level}
           </div>
         )}
+      </div>
+
+      <div className="truncate border-b border-slate-100 bg-slate-50 px-3 py-1 text-[9px] text-slate-500">
+        {place.image_credit
+          ? `ภาพ: ${place.image_credit.author} · ${place.image_credit.license}`
+          : place.cover_image.startsWith("/places/")
+            ? "ภาพถ่ายจากผู้ใช้"
+            : place.data_source_url
+              ? "ภาพประกอบ · ข้อมูลตำแหน่ง OpenStreetMap"
+              : "ภาพประกอบ"}
       </div>
 
       {/* Content Container */}

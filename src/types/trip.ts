@@ -9,20 +9,7 @@ export interface TripPlaceItem {
   district?: string;
   timeSlot?: string;
   note?: string;
-  visited?: boolean;
   googleMapsUrl?: string;
-}
-
-export interface TripChecklistItem {
-  id: string;
-  label: string;
-  checked: boolean;
-}
-
-export interface TripBudgetState {
-  total?: number;
-  spent?: number;
-  note?: string;
 }
 
 export interface TripPlan {
@@ -34,13 +21,6 @@ export interface TripPlan {
   tags: string[];
   estimatedBudget?: string;
   bestTimeToVisit?: string;
-  startDate?: string;
-  endDate?: string;
-  isCurated?: boolean;
-  budget?: TripBudgetState;
-  checklist?: {
-    items: TripChecklistItem[];
-  };
   items: TripPlaceItem[];
   createdAt: string;
   updatedAt: string;

@@ -1,47 +1,15 @@
 import Link from "next/link";
 import {
   Sparkles,
-  LogIn,
-  UserPlus,
-  ShieldCheck,
   ChevronRight,
   ArrowRight,
 } from "lucide-react";
-import { cookies } from "next/headers";
-import { getDemoUserFromCookieValue } from "@/lib/auth/demo-user";
-import { createClient } from "@/lib/supabase/server";
 import { getCategories } from "@/lib/services/categories";
 import { getPlaces } from "@/lib/services/places";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { EmergencyContacts } from "@/components/safety/EmergencyContacts";
 
-const AUTH_TIMEOUT_MS = 350;
-
 export default async function HomePage() {
-  const cookieStore = await cookies();
-  const demoCookie = cookieStore.get("demo_user");
-  let user: {
-    id: string;
-    email?: string;
-    user_metadata?: { full_name?: string };
-  } | null = getDemoUserFromCookieValue(demoCookie?.value);
-
-  if (!user) {
-    try {
-      const supabase = await createClient();
-      const authPromise = supabase.auth.getUser();
-      const timeoutPromise = new Promise<{ data: { user: null } }>((resolve) =>
-        setTimeout(() => resolve({ data: { user: null } }), AUTH_TIMEOUT_MS)
-      );
-      const {
-        data: { user: authUser },
-      } = await Promise.race([authPromise, timeoutPromise]);
-      user = authUser;
-    } catch {
-      // Supabase fallback
-    }
-  }
-
   const [categories, featuredPlaces] = await Promise.all([
     getCategories(),
     getPlaces({ featuredOnly: true }),
@@ -67,32 +35,13 @@ export default async function HomePage() {
           </p>
 
           <div className="pt-1">
-            {user ? (
-              <Link
-                href="/profile"
-                className="inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-[11px] font-bold text-emerald-800 shadow-md transition-all hover:bg-emerald-50 active:scale-95"
-              >
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                <span>สวัสดีคุณ {user.user_metadata?.full_name || "นักเดินทาง"}</span>
-              </Link>
-            ) : (
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href="/register"
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-white px-3.5 py-2.5 text-[11px] font-bold text-emerald-800 shadow-md transition-all hover:bg-emerald-50 active:scale-95"
-                >
-                  <UserPlus className="h-4 w-4 text-emerald-600" />
-                  <span>เริ่มต้นใช้งาน</span>
-                </Link>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-white/20 px-3.5 py-2.5 text-[11px] font-semibold text-white backdrop-blur-md transition-all hover:bg-white/30 active:scale-95"
-                >
-                  <LogIn className="h-4 w-4" />
-                  <span>เข้าสู่ระบบ</span>
-                </Link>
-              </div>
-            )}
+            <Link
+              href="/trips"
+              className="inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-[11px] font-bold text-emerald-800 shadow-md transition-all hover:bg-emerald-50 active:scale-95"
+            >
+              <ArrowRight className="h-4 w-4 text-emerald-600" />
+              <span>ดูแผนเที่ยวแนะนำ</span>
+            </Link>
           </div>
         </div>
 
@@ -102,22 +51,22 @@ export default async function HomePage() {
       <section className="grid gap-3 sm:grid-cols-3">
         {[
           {
-            title: "เลือกสถานที่",
-            desc: "ค้นหาจุดเช็คอินที่ใช่",
-            action: "/places",
+            title: "เที่ยวแนะนำ",
+            desc: "เลือกเส้นทางที่เตรียมไว้ให้",
+            action: "/trips",
             accent: "bg-emerald-50 text-emerald-700",
           },
           {
-            title: "วางแผนทริป",
-            desc: "จัด маршруศุกร์-อาทิตย์",
-            action: "/trips",
-            accent: "bg-amber-50 text-amber-700",
+            title: "ปั๊มน้ำมัน",
+            desc: "ค้นหาปั๊มใกล้นครนายก",
+            action: "/places?category=gas-stations",
+            accent: "bg-sky-50 text-sky-700",
           },
           {
-            title: "ข้อมูลปลอดภัย",
-            desc: "ติดต่อฉุกเฉินพร้อมใช้งาน",
-            action: "/profile",
-            accent: "bg-sky-50 text-sky-700",
+            title: "เลือกสถานที่",
+            desc: "ค้นหาจุดเช็คอินที่ใช่",
+            action: "/places",
+            accent: "bg-amber-50 text-amber-700",
           },
         ].map((item) => (
           <Link

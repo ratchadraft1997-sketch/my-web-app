@@ -16,7 +16,6 @@ import {
 import { getPlaceBySlug } from "@/lib/services/places";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { AddToTripButton } from "@/components/trips/AddToTripButton";
 import { EmergencyContacts } from "@/components/safety/EmergencyContacts";
 import { FavoriteButton } from "@/components/places/FavoriteButton";
 
@@ -92,7 +91,6 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
         <div className="flex items-center gap-2">
           <FavoriteButton place={place} />
-          <AddToTripButton place={place} />
         </div>
       </div>
 
@@ -128,13 +126,15 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           </div>
 
           <div className="flex flex-col items-end gap-1">
-            <div className="flex items-center gap-1 rounded-2xl bg-slate-900/80 px-3 py-1.5 text-xs font-extrabold text-amber-300 backdrop-blur-md shadow-md shrink-0">
-              <Star className="h-4 w-4 fill-amber-300 text-amber-300" />
-              <span>{place.rating.toFixed(1)}</span>
-              <span className="text-[10px] font-normal text-slate-400">
-                ({place.review_count})
-              </span>
-            </div>
+            {place.rating > 0 && (
+              <div className="flex items-center gap-1 rounded-2xl bg-slate-900/80 px-3 py-1.5 text-xs font-extrabold text-amber-300 backdrop-blur-md shadow-md shrink-0">
+                <Star className="h-4 w-4 fill-amber-300 text-amber-300" />
+                <span>{place.rating.toFixed(1)}</span>
+                <span className="text-[10px] font-normal text-slate-400">
+                  ({place.review_count})
+                </span>
+              </div>
+            )}
             {place.crowd_level && (
               <span className="rounded-full bg-emerald-500/90 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
                 {place.crowd_level}
@@ -143,6 +143,64 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           </div>
         </div>
       </div>
+
+      {place.image_credit ? (
+        <p className="-mt-3 text-right text-[10px] text-slate-500">
+          ภาพโดย{" "}
+          <a
+            href={place.image_credit.source_url}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-emerald-700 underline underline-offset-2"
+          >
+            {place.image_credit.author} · Wikimedia Commons
+          </a>
+          {" · "}
+          <a
+            href={place.image_credit.license_url}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2"
+          >
+            {place.image_credit.license}
+          </a>
+        </p>
+      ) : (
+        <p className="-mt-3 text-right text-[10px] text-slate-500">
+          {place.cover_image.startsWith("/places/") ? (
+            "ภาพถ่ายจากผู้ใช้"
+          ) : (
+            <>
+              ภาพประกอบ ·{" "}
+              {place.google_maps_url ? (
+                <a
+                  href={place.google_maps_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-emerald-700 underline underline-offset-2"
+                >
+                  ดูภาพสถานที่จริงบน Google Maps
+                </a>
+              ) : (
+                "ตรวจสอบภาพสถานที่จริงบน Google Maps"
+              )}
+            </>
+          )}
+        </p>
+      )}
+      {place.data_source_url && (
+        <p className="-mt-3 text-right text-[10px] text-slate-500">
+          ข้อมูลตำแหน่ง ©{" "}
+          <a
+            href={place.data_source_url}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-emerald-700 underline underline-offset-2"
+          >
+            OpenStreetMap contributors
+          </a>
+        </p>
+      )}
 
       {place.highlight && (
         <div className="flex items-start gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 text-xs text-emerald-900 shadow-xs">
@@ -291,7 +349,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           >
             <Button className="w-full h-12 text-sm shadow-md">
               <Navigation className="mr-2 h-4 w-4" />
-              นำทางด้วย Google Maps
+              ดูรูปและนำทางด้วย Google Maps
               <ExternalLink className="ml-2 h-3.5 w-3.5" />
             </Button>
           </a>

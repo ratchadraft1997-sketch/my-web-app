@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { Place } from "@/types/database";
-import { FALLBACK_PLACES } from "@/lib/data/placesData";
+import { FALLBACK_PLACES, withVerifiedPlacePhoto } from "@/lib/data/placesData";
 
 export { FALLBACK_PLACES };
 
@@ -40,12 +40,30 @@ vibe?: string;
       return filterFallbackPlaces(options);
     }
 
-    let places = data as Place[];
+    let places = (data as Place[]).map(withVerifiedPlacePhoto);
 
     if (options?.categorySlug && options.categorySlug !== "all") {
       places = places.filter(
         (p) => p.category?.slug === options.categorySlug
       );
+    }
+
+    if (options?.categorySlug === "gas-stations") {
+      const fuelStation = FALLBACK_PLACES.find((place) => place.slug === "pt-fuel-pikul-ok");
+      const query = options.query?.trim().toLowerCase();
+      const matchesQuery =
+        !query ||
+        [fuelStation?.name, fuelStation?.description, fuelStation?.district].some(
+          (field) => field?.toLowerCase().includes(query)
+        );
+
+      if (
+        fuelStation &&
+        matchesQuery &&
+        !places.some((place) => place.slug === fuelStation.slug)
+      ) {
+        places.push(fuelStation);
+      }
     }
 
     if (options?.vibe) {
@@ -116,7 +134,7 @@ export async function getPlaceBySlug(slug: string): Promise<Place | null> {
       return FALLBACK_PLACES.find((p) => p.slug === slug) || null;
     }
 
-    return data as Place;
+    return withVerifiedPlacePhoto(data as Place);
   } catch {
     return FALLBACK_PLACES.find((p) => p.slug === slug) || null;
   }

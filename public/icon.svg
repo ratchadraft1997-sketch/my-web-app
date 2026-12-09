@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="128" fill="#059669"/>
-  <circle cx="256" cy="256" r="160" fill="none" stroke="#ffffff" stroke-width="24"/>
-  <polygon points="256,120 296,256 256,230 216,256" fill="#f59e0b"/>
-  <polygon points="256,392 296,256 256,282 216,256" fill="#ffffff"/>
-  <circle cx="256" cy="256" r="20" fill="#059669"/>
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDBA74"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#sunset)"/>
+  <circle cx="350" cy="176" r="58" fill="#FFF1D6"/>
+  <path d="M66 353 192 208l76 87 49-54 129 146H66Z" fill="#164E63"/>
+  <path d="m177 225 15-17 76 87-18 20-30-34-44-56Z" fill="#0F3B4D"/>
+  <path d="m251 299 17-17 49-55 28 32-48 54 28 55h-39l-25-48-25 48h-39l44-69Z" fill="#E0F2FE"/>
+  <path d="M66 387h380v38H66z" fill="#164E63"/>
 </svg>
-

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, MapPin, CalendarDays, User } from "lucide-react";
+import { Home, MapPin, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -17,14 +17,9 @@ const NAV_ITEMS = [
     icon: MapPin,
   },
   {
-    label: "ทริปของฉัน",
+    label: "เที่ยวแนะนำ",
     href: "/trips",
-    icon: CalendarDays,
-  },
-  {
-    label: "โปรไฟล์",
-    href: "/profile",
-    icon: User,
+    icon: Sparkles,
   },
 ];
 

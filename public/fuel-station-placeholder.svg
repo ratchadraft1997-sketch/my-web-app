@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" rx="32" fill="#E8F3EF"/>
+  <circle cx="600" cy="320" r="205" fill="#D1E8DE"/>
+  <path d="M518 466V221c0-20 16-36 36-36h115c20 0 36 16 36 36v245" stroke="#1B6B50" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M553 268h117v97H553z" fill="#fff" stroke="#1B6B50" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M705 255h24l39 44v113c0 21 17 38 38 38s38-17 38-38v-80" stroke="#1B6B50" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M484 468h254" stroke="#1B6B50" stroke-width="24" stroke-linecap="round"/>
+  <text x="600" y="565" fill="#1B6B50" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="middle">ภาพประกอบสถานีบริการน้ำมัน</text>
+</svg>

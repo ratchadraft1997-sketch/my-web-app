@@ -6,7 +6,6 @@ import { getCategories } from "@/lib/services/categories";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { CategoryFilter } from "@/components/places/CategoryFilter";
 import { PlaceSearchBar } from "@/components/places/PlaceSearchBar";
-import { VibeFilter } from "@/components/places/VibeFilter";
 
 export const metadata: Metadata = {
   title: "สำรวจสถานที่ท่องเที่ยว | Nakhon Nayok Trip",
@@ -17,18 +16,16 @@ interface PlacesPageProps {
   searchParams: Promise<{
     category?: string;
     q?: string;
-    vibe?: string;
   }>;
 }
 
 export default async function PlacesPage({ searchParams }: PlacesPageProps) {
-  const { category, q, vibe } = await searchParams;
+  const { category, q } = await searchParams;
 
   const [places, categories] = await Promise.all([
     getPlaces({
       categorySlug: category,
       query: q,
-      vibe,
     }),
     getCategories(),
   ]);
@@ -61,28 +58,13 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
         <CategoryFilter categories={categories} selectedCategory={category || "all"} />
       </Suspense>
 
-      <div className="space-y-2 pt-1">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
-            Search by vibe
-          </span>
-        </div>
-        <Suspense fallback={<div className="h-9 w-full animate-pulse rounded-full bg-slate-100" />}>
-          <VibeFilter selectedVibe={vibe} />
-        </Suspense>
-      </div>
-
       {/* Results Header & Counter */}
       <div className="flex items-center justify-between pt-2">
         <span className="text-xs font-semibold text-slate-600">
           พบทั้งหมด <span className="text-emerald-600 font-bold">{places.length}</span> แห่ง
         </span>
-        {(q || vibe) && (
-          <span className="text-xs text-slate-400">
-            {q ? `คำค้นหา: "${q}"` : ""}
-            {q && vibe ? " • " : ""}
-            {vibe ? `สไตล์: ${vibe}` : ""}
-          </span>
+        {q && (
+          <span className="text-xs text-slate-400">{`คำค้นหา: "${q}"`}</span>
         )}
       </div>
 

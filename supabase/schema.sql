@@ -76,6 +76,7 @@ CREATE TABLE IF NOT EXISTS public.places (
   latitude NUMERIC(10, 7),
   longitude NUMERIC(10, 7),
   google_maps_url TEXT,
+  data_source_url TEXT,
   opening_hours TEXT DEFAULT 'เปิดทุกวัน 08:00 - 17:00 น.',
   fee TEXT DEFAULT 'ไม่มีค่าเข้าชม',
   phone TEXT,
@@ -85,6 +86,8 @@ CREATE TABLE IF NOT EXISTS public.places (
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE public.places ADD COLUMN IF NOT EXISTS data_source_url TEXT;
 
 ALTER TABLE public.places ENABLE ROW LEVEL SECURITY;
 
@@ -368,7 +371,8 @@ ON CONFLICT (slug) DO UPDATE SET
 INSERT INTO public.categories (id, name, slug, icon, description, display_order)
 VALUES
   ('c1000000-0000-0000-0000-000000000006', 'โรงพยาบาลและสาธารณสุข', 'hospitals', '🏥', 'โรงพยาบาลและหน่วยบริการฉุกเฉิน', 6),
-  ('c1000000-0000-0000-0000-000000000007', 'สถานีตำรวจและความปลอดภัย', 'police', '👮', 'สถานีตำรวจและจุดบริการความปลอดภัย', 7)
+  ('c1000000-0000-0000-0000-000000000007', 'สถานีตำรวจและความปลอดภัย', 'police', '👮', 'สถานีตำรวจและจุดบริการความปลอดภัย', 7),
+  ('c1000000-0000-0000-0000-000000000008', 'ปั๊มน้ำมัน', 'gas-stations', '⛽', 'ค้นหาปั๊มน้ำมันและเปิดแผนที่นำทางก่อนออกเดินทาง', 8)
 ON CONFLICT (slug) DO UPDATE SET
   name = EXCLUDED.name,
   icon = EXCLUDED.icon,
@@ -377,8 +381,8 @@ ON CONFLICT (slug) DO UPDATE SET
 
 INSERT INTO public.places (
   id, category_id, name, slug, description, highlight, cover_image, images,
-  address, district, latitude, longitude, google_maps_url, opening_hours, fee,
-  phone, is_featured, rating, review_count
+  address, district, latitude, longitude, google_maps_url, data_source_url,
+  opening_hours, fee, phone, is_featured, rating, review_count
 )
 VALUES
   (
@@ -390,7 +394,7 @@ VALUES
     'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=80',
     ARRAY['https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=80'],
     '1-100 ถนนสุวรรณศร อ.เมือง จ.นครนายก 26000', 'เมืองนครนายก',
-    14.2080, 101.2150, 'https://maps.google.com/?q=14.2080,101.2150',
+    14.2080, 101.2150, 'https://maps.google.com/?q=14.2080,101.2150', NULL,
     'แผนกฉุกเฉินเปิด 24 ชั่วโมง', 'ตามสิทธิการรักษา', '037-312-440', true, 4.5, 85
   ),
   (
@@ -402,8 +406,22 @@ VALUES
     'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80',
     ARRAY['https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80'],
     'ถนนเสนาพินิจ ต.นครนายก อ.เมือง จ.นครนายก 26000', 'เมืองนครนายก',
-    14.2050, 101.2120, 'https://maps.google.com/?q=14.2050,101.2120',
+    14.2050, 101.2120, 'https://maps.google.com/?q=14.2050,101.2120', NULL,
     'เปิดบริการตลอด 24 ชั่วโมง', 'ไม่มีค่าบริการ', '037-311-285', true, 4.6, 65
+  ),
+  (
+    'p1000000-0000-0000-0000-000000000039',
+    'c1000000-0000-0000-0000-000000000008',
+    'ปั๊มน้ำมัน PT พิกุลออก', 'pt-fuel-pikul-ok',
+    'สถานีบริการน้ำมัน PT บนถนนรังสิต-นครนายก ตำบลพิกุลออก อำเภอบ้านนา จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap',
+    'เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง',
+    '/fuel-station-placeholder.svg',
+    ARRAY['/fuel-station-placeholder.svg'],
+    'ถนนรังสิต-นครนายก ต.พิกุลออก อ.บ้านนา จ.นครนายก', 'บ้านนา',
+    14.1784824, 101.0304855, 'https://maps.google.com/?q=14.1784824,101.0304855',
+    'https://www.openstreetmap.org/node/5448425801',
+    'โปรดตรวจสอบเวลาบริการกับสถานีก่อนเดินทาง', 'ราคาน้ำมันตามประกาศของสถานี',
+    NULL, false, 0, 0
   )
 ON CONFLICT (slug) DO UPDATE SET
   category_id = EXCLUDED.category_id,
@@ -417,6 +435,7 @@ ON CONFLICT (slug) DO UPDATE SET
   latitude = EXCLUDED.latitude,
   longitude = EXCLUDED.longitude,
   google_maps_url = EXCLUDED.google_maps_url,
+  data_source_url = EXCLUDED.data_source_url,
   opening_hours = EXCLUDED.opening_hours,
   fee = EXCLUDED.fee,
   phone = EXCLUDED.phone,

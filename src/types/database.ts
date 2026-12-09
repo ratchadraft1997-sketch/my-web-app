@@ -22,6 +22,7 @@ export interface Place {
   latitude: number | null;
   longitude: number | null;
   google_maps_url: string | null;
+  data_source_url?: string | null;
   opening_hours: string | null;
   fee: string | null;
   phone: string | null;
@@ -43,6 +44,12 @@ export interface Place {
   created_at: string;
   updated_at: string;
   category?: Category | null;
+  image_credit?: {
+    author: string;
+    license: string;
+    source_url: string;
+    license_url: string;
+  } | null;
 }
 
 export interface Profile {

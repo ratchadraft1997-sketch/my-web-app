@@ -64,9 +64,167 @@ export const FALLBACK_CATEGORIES: Category[] = [
     display_order: 7,
     created_at: "2026-01-01T00:00:00.000Z",
   },
+  {
+    id: "c1000000-0000-0000-0000-000000000008",
+    name: "ปั๊มน้ำมัน",
+    slug: "gas-stations",
+    icon: "⛽",
+    description: "ค้นหาปั๊มน้ำมันและเปิดแผนที่นำทางก่อนออกเดินทาง",
+    display_order: 8,
+    created_at: "2026-01-01T00:00:00.000Z",
+  },
 ];
 
-export const FALLBACK_PLACES: Place[] = [
+const VERIFIED_PLACE_PHOTOS: Record<
+  string,
+  {
+    src: string;
+    credit: NonNullable<Place["image_credit"]>;
+  }
+> = {
+  "khao-chong-lom": {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A5%E0%B8%A1%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%8A%E0%B9%89%E0%B8%B2.jpg/1280px-%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A5%E0%B8%A1%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%8A%E0%B9%89%E0%B8%B2.jpg",
+    credit: {
+      author: "TeeDemocracyMonument",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A5%E0%B8%A1%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%8A%E0%B9%89%E0%B8%B2.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "khun-dan-prakarn-chon-dam": {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Khun_Dan_Prakarn_Chon_Dam.jpg/1280px-Khun_Dan_Prakarn_Chon_Dam.jpg",
+    credit: {
+      author: "Slyronit",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:Khun_Dan_Prakarn_Chon_Dam.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "sarika-waterfall": {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Sarika_Waterfall_-_Khao_Yai_National_Park.jpg/1280px-Sarika_Waterfall_-_Khao_Yai_National_Park.jpg",
+    credit: {
+      author: "Songpholt",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:Sarika_Waterfall_-_Khao_Yai_National_Park.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "nang-rong-waterfall": {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Nang_Rong_Waterfall.jpg/1280px-Nang_Rong_Waterfall.jpg",
+    credit: {
+      author: "Anuruk A.",
+      license: "CC BY-SA 3.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:Nang_Rong_Waterfall.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+  },
+  "ka-ang-waterfall": {
+    src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent("น้ำตกกะอาง ตำบลศรีกะอาง อำเภอบ้านนา จังหวัดนครนายก 02.jpg")}?width=1280`,
+    credit: {
+      author: "Chainwit.",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%81%E0%B8%B0%E0%B8%อา%E0%B8%87_%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%81%E0%B8%B0%E0%B8%AD%E0%B8%B2%E0%B8%87_%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B2_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_02.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "wang-ta-krai": {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/A_stream_in_Wang_Ta_Krai_National_Park.jpg/1280px-A_stream_in_Wang_Ta_Krai_National_Park.jpg",
+    credit: {
+      author: "Slyronit",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:A_stream_in_Wang_Ta_Krai_National_Park.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "wat-maniwong": {
+    src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent("Nakhon Nayok - Wat Maniwong Temple วัดมณีวงศ์ จังหวัดนครนายก ภาพ 12.jpg")}?width=1280`,
+    credit: {
+      author: "Chainwit.",
+      license: "CC BY 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:Nakhon_Nayok_-_Wat_Maniwong_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%93%E0%B8%B5%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_%E0%B8%A0%E0%B8%B2%E0%B8%9E_12.jpg",
+      license_url: "https://creativecommons.org/licenses/by/4.0/",
+    },
+  },
+  "wat-phrammani-luang-phor-pak-daeng": {
+    src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent("Wat Luang Pho Pak Daeng วัดพราหมณี หลวงพ่อปากแดง นครนายก 05.jpg")}?width=1280`,
+    credit: {
+      author: "Chainwit.",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:Wat_Luang_Pho_Pak_Daeng_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B2%E0%B8%AB%E0%B8%A1%E0%B8%93%E0%B8%B5_%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%9E%E0%B9%88%E0%B8%AD%E0%B8%9B%E0%B8%B2%E0%B8%81%E0%B9%81%E0%B8%94%E0%B8%87_%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_05.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+};
+
+const LOCAL_PLACE_PHOTOS: Record<string, string> = {
+  "bittersweet-nakhon-nayok": "/places/bittersweet.jpg",
+  "224-cafe-nakhon-nayok": "/places/224-cafe.webp",
+  "montreux-cafe-and-farm": "/places/montreux-cafe-and-farm.jpg",
+  "aden-farm": "/places/aden-farm.jpg",
+  "thung-na-mui-bridge": "/places/thung-na-mui-bridge.jpg",
+  "huai-prue-reservoir": "/places/huai-prue-reservoir.jpg",
+  "nang-rong-waterfall": "/places/nang-rong-waterfall.jpg",
+  "sai-thong-reservoir": "/places/sai-thong-reservoir.jpg",
+  "doi-noi-waterfall": "/places/doi-noi-waterfall.jpg",
+  "khao-chong-lom": "/places/khao-chong-lom.jpg",
+  "ka-ang-waterfall": "/places/ka-ang-waterfall.jpg",
+  "sarika-waterfall": "/places/sarika-waterfall.jpg",
+  "khun-dan-prakarn-chon-dam": "/places/khun-dan-prakarn-chon-dam.jpg",
+  "wang-ta-krai": "/places/wang-ta-krai.jpg",
+  "nakhon-nayok-hospital": "/places/nakhon-nayok-hospital.jpg",
+  "msmc-hospital-swu-ongkharak": "/places/msmc-hospital-swu-ongkharak.jpg",
+  "ban-na-hospital": "/places/ban-na-hospital.jpg",
+  "pak-phli-hospital": "/places/pak-phli-hospital.webp",
+  "wat-khao-thurian-pink-temple": "/places/wat-khao-thurian-pink-temple.jpg",
+  "wat-chulaphorn-wanaram": "/places/wat-chulaphorn-wanaram.jpg",
+  "wat-phrammani-luang-phor-pak-daeng": "/places/wat-phrammani-luang-phor-pak-daeng.jpg",
+  "wat-maniwong": "/places/wat-maniwong.jpg",
+  "mueang-nakhon-nayok-police-station": "/places/mueang-nakhon-nayok-police-station.jpg",
+  "ongkharak-police-station": "/places/ongkharak-police-station.webp",
+  "ban-na-police-station": "/places/ban-na-police-station.jpg",
+  "pak-phli-police-station": "/places/pak-phli-police-station.webp",
+};
+
+export function getVerifiedPlacePhoto(slug: string) {
+  const photo = VERIFIED_PLACE_PHOTOS[slug];
+
+  if (slug === "ka-ang-waterfall" && photo) {
+    return {
+      ...photo,
+      credit: {
+        ...photo.credit,
+        source_url: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent("น้ำตกกะอาง ตำบลศรีกะอาง อำเภอบ้านนา จังหวัดนครนายก 02.jpg").replace(/%20/g, "_")}`,
+      },
+    };
+  }
+
+  return photo;
+}
+
+export function withVerifiedPlacePhoto(place: Place): Place {
+  const localPhoto = LOCAL_PLACE_PHOTOS[place.slug];
+  if (localPhoto) {
+    return {
+      ...place,
+      cover_image: localPhoto,
+      images: [localPhoto],
+      image_credit: null,
+    };
+  }
+
+  const photo = getVerifiedPlacePhoto(place.slug);
+
+  return photo
+    ? {
+        ...place,
+        cover_image: photo.src,
+        images: [photo.src],
+        image_credit: photo.credit,
+      }
+    : place;
+}
+
+const FALLBACK_PLACES_DATA: Place[] = [
   // --- 1. น้ำตกและธรรมชาติยอดนิยม ---
   {
     id: "p1000000-0000-0000-0000-000000000001",
@@ -979,4 +1137,32 @@ export const FALLBACK_PLACES: Place[] = [
     updated_at: "2026-01-01T00:00:00.000Z",
     category: FALLBACK_CATEGORIES[0],
   },
+  {
+    id: "p1000000-0000-0000-0000-000000000039",
+    category_id: "c1000000-0000-0000-0000-000000000008",
+    name: "ปั๊มน้ำมัน PT พิกุลออก",
+    slug: "pt-fuel-pikul-ok",
+    description:
+      "สถานีบริการน้ำมัน PT บนถนนรังสิต-นครนายก ตำบลพิกุลออก อำเภอบ้านนา จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    cover_image: "/fuel-station-placeholder.svg",
+    images: ["/fuel-station-placeholder.svg"],
+    address: "ถนนรังสิต-นครนายก ต.พิกุลออก อ.บ้านนา จ.นครนายก",
+    district: "บ้านนา",
+    latitude: 14.1784824,
+    longitude: 101.0304855,
+    google_maps_url: "https://maps.google.com/?q=14.1784824,101.0304855",
+    data_source_url: "https://www.openstreetmap.org/node/5448425801",
+    opening_hours: "โปรดตรวจสอบเวลาบริการกับสถานีก่อนเดินทาง",
+    fee: "ราคาน้ำมันตามประกาศของสถานี",
+    phone: null,
+    is_featured: false,
+    rating: 0,
+    review_count: 0,
+    created_at: "2026-01-01T00:00:00.000Z",
+    updated_at: "2026-01-01T00:00:00.000Z",
+    category: FALLBACK_CATEGORIES[7],
+  },
 ];
+
+export const FALLBACK_PLACES = FALLBACK_PLACES_DATA.map(withVerifiedPlacePhoto);
