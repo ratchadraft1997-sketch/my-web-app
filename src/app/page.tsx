@@ -119,7 +119,7 @@ export default async function HomePage() {
           subtitle="ไฮไลท์ที่ไม่ควรพลาดในนครนายก"
           href="/places"
         />
-        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3">
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3">
           {featuredPlaces.slice(0, 8).map((place) => (
             <PlaceCard
               key={place.id}
