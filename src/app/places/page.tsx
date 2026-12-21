@@ -31,57 +31,57 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
   ]);
 
   return (
-    <div className="space-y-4 py-4">
+    <div className="space-y-5 py-5">
       {/* Page Header */}
       <div className="space-y-1">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-forest-600">
+        <div className="flex items-center gap-1.5 text-sm font-semibold text-forest-600">
           <Compass className="h-4 w-4" />
           <span>สำรวจนครนายก</span>
         </div>
-        <h1 className="text-2xl font-black text-slate-900">
+        <h1 className="text-[1.75rem] font-bold leading-tight text-forest-950">
           {category && category !== "all"
             ? categories.find((c) => c.slug === category)?.name || "สถานที่ท่องเที่ยว"
             : "สถานที่ท่องเที่ยวทั้งหมด"}
         </h1>
-        <p className="text-xs text-slate-500">
+        <p className="text-[15px] text-slate-600">
           ค้นพบจุดเช็คอินธรรมชาติ คาเฟ่ และวัฒนธรรมในนครนายก
         </p>
       </div>
 
       {/* Search Bar */}
-      <Suspense fallback={<div className="h-11 w-full animate-pulse rounded-2xl bg-slate-100" />}>
+      <Suspense fallback={<div className="h-13 w-full animate-pulse rounded-full bg-sand" />}>
         <PlaceSearchBar />
       </Suspense>
 
       {/* Category Chips */}
-      <Suspense fallback={<div className="h-9 w-full animate-pulse rounded-full bg-slate-100" />}>
+      <Suspense fallback={<div className="h-10 w-full animate-pulse rounded-full bg-sand" />}>
         <CategoryFilter categories={categories} selectedCategory={category || "all"} />
       </Suspense>
 
       {/* Results Header & Counter */}
       <div className="flex items-center justify-between pt-2">
-        <span className="text-xs font-semibold text-slate-600">
+        <span className="text-sm font-medium text-slate-600">
           พบทั้งหมด <span className="text-forest-600 font-bold">{places.length}</span> แห่ง
         </span>
         {q && (
-          <span className="text-xs text-slate-400">{`คำค้นหา: "${q}"`}</span>
+          <span className="text-sm text-slate-500">{`คำค้นหา: "${q}"`}</span>
         )}
       </div>
 
       {/* Places List / Grid */}
       {places.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {places.map((place) => (
             <PlaceCard key={place.id} place={place} />
           ))}
         </div>
       ) : (
-        <div className="flex min-h-[40vh] flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white p-8 text-center">
+        <div className="flex min-h-[40vh] flex-col items-center justify-center rounded-3xl border border-dashed border-sand-dark bg-white p-8 text-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-400 mb-3">
             <SearchX className="h-7 w-7" />
           </div>
-          <h3 className="text-sm font-bold text-slate-800">ไม่พบสถานที่ที่ตรงกับเงื่อนไข</h3>
-          <p className="text-xs text-slate-400 max-w-xs mt-1">
+          <h3 className="text-base font-bold text-slate-800">ไม่พบสถานที่ที่ตรงกับเงื่อนไข</h3>
+          <p className="mt-1 max-w-xs text-sm text-slate-500">
             ลองเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่อื่นเพื่อดูสถานที่น่าสนใจ
           </p>
         </div>

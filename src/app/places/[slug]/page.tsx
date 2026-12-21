@@ -14,8 +14,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { getPlaceBySlug } from "@/lib/services/places";
-import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 import { EmergencyContacts } from "@/components/safety/EmergencyContacts";
 import { FavoriteButton } from "@/components/places/FavoriteButton";
 
@@ -79,255 +77,244 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
         { name: "สถานที่ต่อไป", kind: "Next stop", distance: "10-20 นาที", note: "ผสานทริปให้เดินทางต่อได้อย่างมีประสิทธิภาพ" },
       ];
 
+  const directionsUrl = place.latitude && place.longitude
+    ? `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`
+    : place.google_maps_url;
+
+  const quickFacts = [
+    { icon: Clock, label: "เวลาเปิด", value: place.opening_hours || "เปิดทุกวัน" },
+    { icon: Ticket, label: "ค่าเข้าชม", value: place.fee || "ไม่มีค่าเข้าชม" },
+  ];
+
   return (
-    <div className="space-y-5 pb-8 pt-2">
-      <div className="flex items-center justify-between">
-        <Link
-          href="/places"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-slate-700 shadow-xs border border-slate-100 hover:bg-slate-50 transition-colors"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
+    <div className="space-y-6 pb-28">
+      {/* Hero */}
+      <section className="relative -mx-4 sm:mx-0 sm:mt-4">
+        <div className="relative h-[22rem] w-full overflow-hidden bg-gradient-to-br from-forest-600 to-forest-900 sm:h-[26rem] sm:rounded-[2rem]">
+          <Image
+            src={place.cover_image}
+            alt={place.name}
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(max-width: 768px) 100vw, 800px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-forest-950/90" />
 
-        <div className="flex items-center gap-2">
-          <FavoriteButton place={place} />
-        </div>
-      </div>
+          <div className="absolute inset-x-4 top-4 flex items-center justify-between">
+            <Link
+              href="/places"
+              aria-label="กลับไปหน้าสำรวจ"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-forest-900 shadow-md backdrop-blur-md transition-colors hover:bg-white"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
+            <FavoriteButton place={place} />
+          </div>
 
-      <div className="relative h-64 w-full overflow-hidden rounded-3xl bg-slate-100 shadow-md sm:h-80">
-        <Image
-          src={place.cover_image}
-          alt={place.name}
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 800px"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
-
-        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-          <div className="space-y-1">
-            {place.category && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 backdrop-blur-md">
-                <span>{place.category.icon}</span>
-                <span>{place.category.name}</span>
-              </span>
-            )}
-            <h1 className="text-xl font-black text-white sm:text-2xl drop-shadow-md">
+          <div className="absolute inset-x-5 bottom-5 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {place.category && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest-900">
+                  <span aria-hidden>{place.category.icon}</span>
+                  <span>{place.category.name}</span>
+                </span>
+              )}
+              {place.rating > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                  <Star className="h-3.5 w-3.5 fill-sun text-sun" />
+                  {place.rating.toFixed(1)}
+                  <span className="font-normal text-white/70">({place.review_count})</span>
+                </span>
+              )}
+              {place.crowd_level && (
+                <span className="rounded-full bg-forest-600/90 px-3 py-1 text-xs font-semibold text-white">
+                  {place.crowd_level}
+                </span>
+              )}
+            </div>
+            <h1 className="text-[1.75rem] font-bold leading-tight text-white drop-shadow-md sm:text-3xl">
               {place.name}
             </h1>
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {vibeTags.map((tag) => (
-                <span key={tag} className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-sm">
-                  {tag}
-                </span>
-              ))}
+            <div className="flex items-center gap-1 text-sm text-white/85">
+              <MapPin className="h-4 w-4" />
+              <span>อ.{place.district || "เมืองนครนายก"} จ.นครนายก</span>
             </div>
           </div>
-
-          <div className="flex flex-col items-end gap-1">
-            {place.rating > 0 && (
-              <div className="flex items-center gap-1 rounded-2xl bg-slate-900/80 px-3 py-1.5 text-xs font-extrabold text-amber-300 backdrop-blur-md shadow-md shrink-0">
-                <Star className="h-4 w-4 fill-amber-300 text-amber-300" />
-                <span>{place.rating.toFixed(1)}</span>
-                <span className="text-[10px] font-normal text-slate-400">
-                  ({place.review_count})
-                </span>
-              </div>
-            )}
-            {place.crowd_level && (
-              <span className="rounded-full bg-forest-500/90 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
-                {place.crowd_level}
-              </span>
-            )}
-          </div>
         </div>
-      </div>
 
-      {place.image_credit ? (
-        <p className="-mt-3 text-right text-[10px] text-slate-500">
-          ภาพโดย{" "}
-          <a
-            href={place.image_credit.source_url}
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-forest-700 underline underline-offset-2"
-          >
-            {place.image_credit.author} · Wikimedia Commons
-          </a>
-          {" · "}
-          <a
-            href={place.image_credit.license_url}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-2"
-          >
-            {place.image_credit.license}
-          </a>
-        </p>
-      ) : (
-        <p className="-mt-3 text-right text-[10px] text-slate-500">
-          {place.cover_image.startsWith("/places/") ? (
-            "ภาพถ่ายจากผู้ใช้"
+        {/* Credits */}
+        <div className="space-y-0.5 px-4 pt-2 text-right text-xs text-slate-500 sm:px-0">
+          {place.image_credit ? (
+            <p>
+              ภาพโดย{" "}
+              <a
+                href={place.image_credit.source_url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-forest-700 underline underline-offset-2"
+              >
+                {place.image_credit.author} · Wikimedia Commons
+              </a>
+              {" · "}
+              <a
+                href={place.image_credit.license_url}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2"
+              >
+                {place.image_credit.license}
+              </a>
+            </p>
           ) : (
-            <>
-              ภาพประกอบ ·{" "}
-              {place.google_maps_url ? (
-                <a
-                  href={place.google_maps_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-forest-700 underline underline-offset-2"
-                >
-                  ดูภาพสถานที่จริงบน Google Maps
-                </a>
+            <p>
+              {place.cover_image.startsWith("/places/") ? (
+                "ภาพถ่ายจากผู้ใช้"
               ) : (
-                "ตรวจสอบภาพสถานที่จริงบน Google Maps"
+                <>
+                  ภาพประกอบ ·{" "}
+                  {place.google_maps_url ? (
+                    <a
+                      href={place.google_maps_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-forest-700 underline underline-offset-2"
+                    >
+                      ดูภาพสถานที่จริงบน Google Maps
+                    </a>
+                  ) : (
+                    "ตรวจสอบภาพสถานที่จริงบน Google Maps"
+                  )}
+                </>
               )}
-            </>
+            </p>
           )}
-        </p>
-      )}
-      {place.data_source_url && (
-        <p className="-mt-3 text-right text-[10px] text-slate-500">
-          ข้อมูลตำแหน่ง ©{" "}
-          <a
-            href={place.data_source_url}
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-forest-700 underline underline-offset-2"
-          >
-            OpenStreetMap contributors
-          </a>
-        </p>
-      )}
+          {place.data_source_url && (
+            <p>
+              ข้อมูลตำแหน่ง ©{" "}
+              <a
+                href={place.data_source_url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-forest-700 underline underline-offset-2"
+              >
+                OpenStreetMap contributors
+              </a>
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Quick facts */}
+      <section className="grid grid-cols-2 gap-3">
+        {quickFacts.map(({ icon: Icon, label, value }) => (
+          <div key={label} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand-dark/60">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+              <Icon className="h-4 w-4 text-forest-600" />
+              {label}
+            </div>
+            <div className="mt-1 text-[15px] font-semibold leading-snug text-slate-900">{value}</div>
+          </div>
+        ))}
+      </section>
 
       {place.highlight && (
-        <div className="flex items-start gap-3 rounded-2xl border border-forest-100 bg-forest-50/70 p-4 text-xs text-forest-900 shadow-xs">
-          <Sparkles className="h-5 w-5 shrink-0 text-forest-600 mt-0.5" />
-          <div className="space-y-0.5">
-            <span className="font-bold text-forest-800">ไฮไลท์ประจำสถานที่</span>
-            <p className="leading-relaxed text-forest-950/80">{place.highlight}</p>
+        <section className="flex items-start gap-3 rounded-3xl bg-forest-800 p-5 text-white">
+          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-sun" />
+          <div>
+            <div className="text-sm font-semibold text-forest-100">ไฮไลท์ของที่นี่</div>
+            <p className="mt-1 text-[15px] leading-relaxed">{place.highlight}</p>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Card className="space-y-2">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <Clock className="h-4 w-4 text-forest-600" />
-            <span>Weather & best visit</span>
+      <section className="space-y-2">
+        <h2 className="text-xl font-bold text-forest-950">เกี่ยวกับสถานที่</h2>
+        <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-700">
+          {place.description}
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
+          {vibeTags.map((tag) => (
+            <span key={tag} className="rounded-full bg-forest-50 px-3 py-1 text-[13px] font-medium text-forest-800">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-forest-950">วางแผนการไป</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-sand p-4">
+            <div className="text-sm font-semibold text-forest-900">🌤️ อากาศ</div>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700">{weatherSummary}</p>
           </div>
-          <div className="rounded-2xl bg-forest-50 p-3 text-xs text-forest-900">
-            <div className="font-bold">อากาศแนะนำ</div>
-            <p className="mt-1 leading-relaxed">{weatherSummary}</p>
-          </div>
-          <div className="rounded-2xl bg-amber-50 p-3 text-xs text-amber-900">
-            <div className="font-bold">ช่วงเวลาที่เหมาะ</div>
-            <p className="mt-1 leading-relaxed">{bestVisit}</p>
+          <div className="rounded-2xl bg-amber-50 p-4">
+            <div className="text-sm font-semibold text-amber-900">⏰ ช่วงเวลาที่เหมาะ</div>
+            <p className="mt-1 text-sm leading-relaxed text-amber-950/80">{bestVisit}</p>
           </div>
           {place.crowd_level && (
-            <div className="rounded-2xl bg-slate-100 p-3 text-xs text-slate-700">
-              <div className="font-bold">ความคึกคัก</div>
-              <p className="mt-1 leading-relaxed">{place.crowd_level} — เหมาะกับการไปในช่วง {place.crowd_level === "เงียบ" ? "เช้า" : "เช้า-บ่าย"}</p>
+            <div className="rounded-2xl bg-white p-4 ring-1 ring-sand-dark/60 sm:col-span-2">
+              <div className="text-sm font-semibold text-slate-800">👥 ความคึกคัก</div>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                {place.crowd_level} — เหมาะกับการไปในช่วง {place.crowd_level === "เงียบ" ? "เช้า" : "เช้า-บ่าย"}
+              </p>
             </div>
           )}
-        </Card>
-
-        <Card className="space-y-2">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <MapPin className="h-4 w-4 text-forest-600" />
-            <span>Nearby highlights</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {nearbyHighlights.map((item) => (
-              <span key={item} className="rounded-full border border-forest-200 bg-forest-50 px-2.5 py-1 text-[11px] font-medium text-forest-800">
-                {item}
-              </span>
-            ))}
-          </div>
-          <div className="rounded-2xl bg-sky-50 p-3 text-xs text-sky-900">
-            <div className="font-bold">แนะนำสำหรับ</div>
-            <p className="mt-1">พักผ่อน · ถ่ายรูป · ชมธรรมชาติ · คว้าโมเมนต์เช้า/เย็น</p>
-          </div>
-        </Card>
-      </div>
-
-      <Card className="space-y-3">
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-          <Sparkles className="h-4 w-4 text-forest-600" />
-          <span>Nearby Recommendations</span>
         </div>
-        <div className="grid gap-2 sm:grid-cols-3">
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-forest-950">แวะต่อใกล้ ๆ</h2>
+        <div className="flex flex-wrap gap-2">
+          {nearbyHighlights.map((item) => (
+            <span key={item} className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-forest-800 ring-1 ring-forest-200">
+              {item}
+            </span>
+          ))}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
           {nearbyRecommendations.map((item) => (
-            <div key={`${item.name}-${item.kind}`} className="rounded-2xl border border-slate-100 bg-slate-50 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-slate-500">{item.kind}</span>
-                <span className="text-[10px] text-slate-400">{item.distance}</span>
+            <div key={`${item.name}-${item.kind}`} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand-dark/60">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-forest-700">{item.kind}</span>
+                <span className="text-slate-500">{item.distance}</span>
               </div>
-              <div className="mt-2 text-sm font-bold text-slate-800">{item.name}</div>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{item.note}</p>
+              <div className="mt-1.5 text-[15px] font-semibold text-slate-900">{item.name}</div>
+              <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{item.note}</p>
             </div>
           ))}
         </div>
-      </Card>
+      </section>
 
-      <Card>
-        <h2 className="text-base font-bold text-slate-900 mb-2">เกี่ยวกับสถานที่</h2>
-        <p className="text-xs leading-relaxed text-slate-600 sm:text-sm whitespace-pre-line">
-          {place.description}
-        </p>
-      </Card>
-
-      <Card>
-        <h2 className="text-base font-bold text-slate-900 mb-3">ข้อมูลที่เป็นประโยชน์</h2>
-        <div className="space-y-3.5 text-xs sm:text-sm">
-          <div className="flex items-start gap-3 border-b border-slate-50 pb-3">
-            <Clock className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
-            <div className="flex-1">
-              <span className="font-medium text-slate-400 block text-[11px]">เวลาเปิด - ปิด</span>
-              <span className="font-semibold text-slate-800">{place.opening_hours || "เปิดทุกวัน"}</span>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3 border-b border-slate-50 pb-3">
-            <Ticket className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
-            <div className="flex-1">
-              <span className="font-medium text-slate-400 block text-[11px]">ค่าเข้าชม / ค่าบริการ</span>
-              <span className="font-semibold text-slate-800">{place.fee || "ไม่มีค่าเข้าชม"}</span>
-            </div>
-          </div>
-
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-forest-950">ข้อมูลติดต่อและที่ตั้ง</h2>
+        <div className="divide-y divide-sand rounded-3xl bg-white px-5 shadow-sm ring-1 ring-sand-dark/60">
           {place.phone && (
-            <div className="flex items-start gap-3 border-b border-slate-50 pb-3">
-              <Phone className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
-              <div className="flex-1">
-                <span className="font-medium text-slate-400 block text-[11px]">เบอร์โทรศัพท์</span>
-                <a href={`tel:${place.phone}`} className="font-semibold text-forest-600 hover:underline">
+            <div className="flex items-start gap-3 py-4">
+              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-forest-600" />
+              <div>
+                <span className="block text-xs text-slate-500">เบอร์โทรศัพท์</span>
+                <a href={`tel:${place.phone}`} className="text-[15px] font-semibold text-forest-700 hover:underline">
                   {place.phone}
                 </a>
               </div>
             </div>
           )}
-
-          <div className="flex items-start gap-3">
-            <MapPin className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
-            <div className="flex-1">
-              <span className="font-medium text-slate-400 block text-[11px]">ที่อยู่ / อำเภอ</span>
-              <span className="font-semibold text-slate-800">
+          <div className="flex items-start gap-3 py-4">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-forest-600" />
+            <div>
+              <span className="block text-xs text-slate-500">ที่อยู่</span>
+              <span className="text-[15px] font-semibold text-slate-800">
                 {place.address ? `${place.address}, ` : ""}อ.{place.district || "เมืองนครนายก"} จ.นครนายก
               </span>
             </div>
           </div>
         </div>
-      </Card>
 
-      {mapEmbedUrl && (
-        <Card className="overflow-hidden p-0">
-          <div className="border-b border-slate-100 px-4 py-3">
-            <h2 className="text-base font-bold text-slate-900">แผนที่ตำแหน่งจริง</h2>
-          </div>
-          <div className="h-64 w-full">
+        {mapEmbedUrl && (
+          <div className="h-64 w-full overflow-hidden rounded-3xl shadow-sm ring-1 ring-sand-dark/60">
             <iframe
               title={`${place.name} location map`}
               src={mapEmbedUrl}
@@ -336,28 +323,27 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-        </Card>
-      )}
-
-      {place.google_maps_url && (
-        <div className="space-y-2">
-          <a
-            href={place.google_maps_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-          >
-            <Button className="w-full h-12 text-sm shadow-md">
-              <Navigation className="mr-2 h-4 w-4" />
-              ดูรูปและนำทางด้วย Google Maps
-              <ExternalLink className="ml-2 h-3.5 w-3.5" />
-            </Button>
-          </a>
-          <p className="px-1 text-center text-[10px] text-slate-400">เปิดแผนที่เพื่อดูเส้นทางและสภาพการจราจรล่าสุด</p>
-        </div>
-      )}
+        )}
+      </section>
 
       <EmergencyContacts compact />
+
+      {directionsUrl && (
+        <div className="bottom-safe pointer-events-none fixed inset-x-0 z-30 px-4">
+          <div className="mx-auto max-w-md sm:max-w-lg md:max-w-2xl">
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-forest-700 text-base font-semibold text-white shadow-[0_12px_30px_-10px_rgba(7,32,22,0.7)] transition-colors hover:bg-forest-800 active:scale-[0.99]"
+            >
+              <Navigation className="h-5 w-5" />
+              นำทางด้วย Google Maps
+              <ExternalLink className="h-4 w-4 opacity-80" />
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -70,14 +70,14 @@ export function FavoriteButton({ place }: { place: Place }) {
     <button
       type="button"
       onClick={toggleFavorite}
-      className={`inline-flex items-center gap-2 rounded-2xl border px-3 py-2 text-xs font-semibold transition-all ${
+      className={`inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-md backdrop-blur-md transition-all ${
         isFavorite
-          ? "border-rose-200 bg-rose-50 text-rose-700 shadow-sm"
-          : "border-slate-200 bg-white text-slate-700 hover:border-rose-200 hover:bg-rose-50"
+          ? "bg-rose-50 text-rose-700"
+          : "bg-white/90 text-slate-800 hover:bg-white"
       }`}
     >
       <Heart className={`h-4 w-4 ${isFavorite ? "fill-rose-500 text-rose-500" : "text-slate-500"}`} />
-      <span>{isFavorite ? "บันทึกไว้แล้ว" : "บันทึกเป็น favorite"}</span>
+      <span>{isFavorite ? "บันทึกไว้แล้ว" : "บันทึก"}</span>
     </button>
   );
 }
