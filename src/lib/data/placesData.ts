@@ -186,7 +186,63 @@ const LOCAL_PLACE_PHOTOS: Record<string, string> = {
   "rafting-huai-luek": "/places/rafting-huai-luek.jpg",
 };
 
+const FUEL_BRAND_PHOTOS = {
+  pt: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/PT_gas_station_2019-11-05.jpg/960px-PT_gas_station_2019-11-05.jpg",
+    credit: {
+      author: "Sry85",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:PT_gas_station_2019-11-05.jpg",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  ptt: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/PTT-Gas_station_with_small_shop.JPG/960px-PTT-Gas_station_with_small_shop.JPG",
+    credit: {
+      author: "Mattes",
+      license: "Public domain",
+      source_url: "https://commons.wikimedia.org/wiki/File:PTT-Gas_station_with_small_shop.JPG",
+      license_url: "https://commons.wikimedia.org/wiki/File:PTT-Gas_station_with_small_shop.JPG",
+    },
+  },
+  bangchak: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bangchak_station_in_Thailand_-_prices.JPG/960px-Bangchak_station_in_Thailand_-_prices.JPG",
+    credit: {
+      author: "Mattes",
+      license: "CC BY-SA 4.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:Bangchak_station_in_Thailand_-_prices.JPG",
+      license_url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  caltex: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Trang%2C_Thailand%2C_April_2025_-_Petrol_station.jpg/960px-Trang%2C_Thailand%2C_April_2025_-_Petrol_station.jpg",
+    credit: {
+      author: "Sharon Hahn Darlin",
+      license: "CC BY 2.0",
+      source_url: "https://commons.wikimedia.org/wiki/File:Trang,_Thailand,_April_2025_-_Petrol_station.jpg",
+      license_url: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  },
+} satisfies Record<string, { src: string; credit: NonNullable<Place["image_credit"]> }>;
+
+// ภาพตัวอย่างตามแบรนด์ปั๊ม (ไม่ใช่ภาพของสาขานั้นโดยตรง)
+const FUEL_STATION_BRANDS: Record<string, keyof typeof FUEL_BRAND_PHOTOS> = {
+  "pt-fuel-pikul-ok": "pt",
+  "pt-ban-na-town": "pt",
+  "pt-ban-na-suwannasorn": "pt",
+  "pt-ongkharak": "pt",
+  "caltex-ban-na-suwannasorn": "caltex",
+  "caltex-ongkharak-3369": "caltex",
+  "ptt-nong-khiam": "ptt",
+  "ptt-ongkharak-rangsit-road": "ptt",
+  "ptt-ongkharak-west": "ptt",
+  "bangchak-ongkharak": "bangchak",
+};
+
 export function getVerifiedPlacePhoto(slug: string) {
+  const fuelBrand = FUEL_STATION_BRANDS[slug];
+  if (fuelBrand) return FUEL_BRAND_PHOTOS[fuelBrand];
+
   const photo = VERIFIED_PLACE_PHOTOS[slug];
 
   if (slug === "ka-ang-waterfall" && photo) {
@@ -1117,10 +1173,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "pt-fuel-pikul-ok",
     description:
       "สถานีบริการน้ำมัน PT บนถนนรังสิต-นครนายก ตำบลพิกุลออก อำเภอบ้านนา จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนรังสิต-นครนายก ต.พิกุลออก อ.บ้านนา จ.นครนายก",
+    address: "ถนนรังสิต-นครนายก ต.พิกุลออก",
     district: "บ้านนา",
     latitude: 14.1784824,
     longitude: 101.0304855,
@@ -1143,10 +1199,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "pt-ban-na-town",
     description:
       "สถานีบริการน้ำมัน PT บนถนนบ้านนา - สำนักงานพลังงานปรมาณูเพื่อสันติ อำเภอบ้านนา จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนบ้านนา - สำนักงานพลังงานปรมาณูเพื่อสันติ อ.บ้านนา จ.นครนายก",
+    address: "ถนนบ้านนา - สำนักงานพลังงานปรมาณูเพื่อสันติ",
     district: "บ้านนา",
     latitude: 14.2542689,
     longitude: 101.0728102,
@@ -1169,10 +1225,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "caltex-ban-na-suwannasorn",
     description:
       "สถานีบริการน้ำมัน Caltex บนถนนสุวรรณศร อำเภอบ้านนา จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนสุวรรณศร อ.บ้านนา จ.นครนายก",
+    address: "ถนนสุวรรณศร",
     district: "บ้านนา",
     latitude: 14.2980563,
     longitude: 101.0334836,
@@ -1195,10 +1251,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "pt-ban-na-suwannasorn",
     description:
       "สถานีบริการน้ำมัน PT บนถนนสุวรรณศร อำเภอบ้านนา จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนสุวรรณศร อ.บ้านนา จ.นครนายก",
+    address: "ถนนสุวรรณศร",
     district: "บ้านนา",
     latitude: 14.293396,
     longitude: 101.0387962,
@@ -1221,10 +1277,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "ptt-nong-khiam",
     description:
       "สถานีบริการน้ำมัน ปตท. บนถนนแก่งคอย - บ้านนา อำเภอบ้านนา จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนแก่งคอย - บ้านนา อ.บ้านนา จ.นครนายก",
+    address: "ถนนแก่งคอย - บ้านนา",
     district: "บ้านนา",
     latitude: 14.3300788,
     longitude: 101.0732036,
@@ -1247,10 +1303,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "bangchak-ongkharak",
     description:
       "สถานีบริการน้ำมัน บางจาก บนถนนรังสิต-นครนายก อำเภอองครักษ์ จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนรังสิต-นครนายก อ.องครักษ์ จ.นครนายก",
+    address: "ถนนรังสิต-นครนายก",
     district: "องครักษ์",
     latitude: 14.1636376,
     longitude: 101.0107023,
@@ -1273,10 +1329,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "ptt-ongkharak-rangsit-road",
     description:
       "สถานีบริการน้ำมัน ปตท. บนถนนรังสิต-นครนายก อำเภอองครักษ์ จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนรังสิต-นครนายก อ.องครักษ์ จ.นครนายก",
+    address: "ถนนรังสิต-นครนายก",
     district: "องครักษ์",
     latitude: 14.1236185,
     longitude: 100.9949222,
@@ -1299,10 +1355,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "ptt-ongkharak-west",
     description:
       "สถานีบริการน้ำมัน ปตท. บนถนนรังสิต-นครนายก อำเภอองครักษ์ จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนรังสิต-นครนายก อ.องครักษ์ จ.นครนายก",
+    address: "ถนนรังสิต-นครนายก",
     district: "องครักษ์",
     latitude: 14.0984766,
     longitude: 100.9516092,
@@ -1325,10 +1381,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "pt-ongkharak",
     description:
       "สถานีบริการน้ำมัน PT บนถนนองครักษ์ - บ้านบางน้ำเปรี้ยว อำเภอองครักษ์ จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ถนนองครักษ์ - บ้านบางน้ำเปรี้ยว อ.องครักษ์ จ.นครนายก",
+    address: "ถนนองครักษ์ - บ้านบางน้ำเปรี้ยว",
     district: "องครักษ์",
     latitude: 14.1175256,
     longitude: 101.0057743,
@@ -1351,10 +1407,10 @@ const FALLBACK_PLACES_DATA: Place[] = [
     slug: "caltex-ongkharak-3369",
     description:
       "สถานีบริการน้ำมัน Caltex บนทางหลวงหมายเลข 3369 อำเภอองครักษ์ จังหวัดนครนายก ข้อมูลตำแหน่งอ้างอิงจาก OpenStreetMap",
-    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง",
+    highlight: "เปิดตำแหน่งบนแผนที่ก่อนเดินทาง และตรวจสอบเวลาให้บริการกับสถานีโดยตรง (ภาพเป็นภาพตัวอย่างของแบรนด์ ไม่ใช่สาขานี้)",
     cover_image: "/fuel-station-placeholder.svg",
     images: ["/fuel-station-placeholder.svg"],
-    address: "ทางหลวงหมายเลข 3369 อ.องครักษ์ จ.นครนายก",
+    address: "ทางหลวงหมายเลข 3369",
     district: "องครักษ์",
     latitude: 13.9715399,
     longitude: 100.9608445,
