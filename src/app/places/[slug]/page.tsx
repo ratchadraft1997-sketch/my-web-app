@@ -82,9 +82,13 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
     ? `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`
     : place.google_maps_url;
 
+  // สถานีตำรวจไม่มีค่าเข้าชมและไม่ต้องวางแผนการไปแบบที่เที่ยว
+  const isPoliceStation = place.category?.slug === "police";
   const quickFacts = [
     { icon: Clock, label: "เวลาเปิด", value: place.opening_hours || "เปิดทุกวัน" },
-    { icon: Ticket, label: "ค่าเข้าชม", value: place.fee || "ไม่มีค่าเข้าชม" },
+    ...(isPoliceStation
+      ? []
+      : [{ icon: Ticket, label: "ค่าเข้าชม", value: place.fee || "ไม่มีค่าเข้าชม" }]),
   ];
 
   return (
@@ -208,7 +212,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
       </section>
 
       {/* Quick facts */}
-      <section className="grid grid-cols-2 gap-3">
+      <section className={`grid gap-3 ${quickFacts.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
         {quickFacts.map(({ icon: Icon, label, value }) => (
           <div key={label} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand-dark/60">
             <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
@@ -244,6 +248,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
         </div>
       </section>
 
+      {!isPoliceStation && (
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-brand-950">วางแผนการไป</h2>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -265,6 +270,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           )}
         </div>
       </section>
+      )}
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-brand-950">แวะต่อใกล้ ๆ</h2>
