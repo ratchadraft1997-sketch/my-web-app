@@ -34,7 +34,7 @@ export function EmergencyContacts({ compact = false }: { compact?: boolean }) {
           <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">หากมีอันตราย โทรได้ทันที พร้อมแจ้งตำแหน่งหรือพิกัด Google Maps</p>
         </div>
         {!compact && (
-          <Link href="/places?category=hospitals" className="shrink-0 text-[11px] font-semibold text-emerald-700 hover:underline">
+          <Link href="/places?category=hospitals" className="shrink-0 text-[11px] font-semibold text-forest-700 hover:underline">
             หา รพ. ใกล้ฉัน
           </Link>
         )}

@@ -18,11 +18,11 @@ export function TripTimeline({ items }: { items: TripPlaceItem[] }) {
     <div className="relative space-y-4 pl-6 before:absolute before:bottom-4 before:left-3 before:top-4 before:w-0.5 before:bg-slate-200 sm:pl-8 sm:before:left-4">
       {items.map((item, index) => (
         <div key={item.id} className="relative">
-          <div className="absolute -left-6 flex h-6 w-6 items-center justify-center rounded-full border-2 border-emerald-500 bg-white text-xs font-bold text-emerald-700 shadow-xs sm:-left-8 sm:h-8 sm:w-8">
+          <div className="absolute -left-6 flex h-6 w-6 items-center justify-center rounded-full border-2 border-forest-500 bg-white text-xs font-bold text-forest-700 shadow-xs sm:-left-8 sm:h-8 sm:w-8">
             {index + 1}
           </div>
 
-          <div className="rounded-3xl border border-slate-100 bg-white p-4 shadow-xs transition-colors hover:border-emerald-200">
+          <div className="rounded-3xl border border-slate-100 bg-white p-4 shadow-xs transition-colors hover:border-forest-200">
             <div className="flex flex-col gap-3.5 sm:flex-row">
               <Link
                 href={`/places/${item.placeSlug}`}
@@ -44,14 +44,14 @@ export function TripTimeline({ items }: { items: TripPlaceItem[] }) {
 
               <div className="min-w-0 flex-1 space-y-1.5">
                 {item.timeSlot && (
-                  <div className="mb-0.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+                  <div className="mb-0.5 flex items-center gap-1 text-[11px] font-semibold text-forest-600">
                     <Clock className="h-3 w-3" />
                     <span>{item.timeSlot}</span>
                   </div>
                 )}
                 <Link
                   href={`/places/${item.placeSlug}`}
-                  className="line-clamp-1 text-sm font-bold text-slate-900 transition-colors hover:text-emerald-700"
+                  className="line-clamp-1 text-sm font-bold text-slate-900 transition-colors hover:text-forest-700"
                 >
                   {item.placeName}
                 </Link>
@@ -73,7 +73,7 @@ export function TripTimeline({ items }: { items: TripPlaceItem[] }) {
                       href={item.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+                      className="inline-flex items-center gap-1 rounded-xl bg-forest-50 px-2.5 py-1.5 text-xs font-semibold text-forest-700 transition-colors hover:bg-forest-100"
                     >
                       <Navigation className="h-3.5 w-3.5" />
                       เปิดแผนที่

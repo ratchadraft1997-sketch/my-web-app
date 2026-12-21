@@ -34,7 +34,7 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
     <div className="space-y-4 py-4">
       {/* Page Header */}
       <div className="space-y-1">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-forest-600">
           <Compass className="h-4 w-4" />
           <span>สำรวจนครนายก</span>
         </div>
@@ -61,7 +61,7 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
       {/* Results Header & Counter */}
       <div className="flex items-center justify-between pt-2">
         <span className="text-xs font-semibold text-slate-600">
-          พบทั้งหมด <span className="text-emerald-600 font-bold">{places.length}</span> แห่ง
+          พบทั้งหมด <span className="text-forest-600 font-bold">{places.length}</span> แห่ง
         </span>
         {q && (
           <span className="text-xs text-slate-400">{`คำค้นหา: "${q}"`}</span>

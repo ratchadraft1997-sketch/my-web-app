@@ -60,12 +60,12 @@ export function PlaceCard({ place, compact = false }: PlaceCardProps) {
       {/* Content Container */}
       <div className="flex flex-1 flex-col justify-between space-y-2 p-3">
         <div>
-          <div className="flex items-center gap-1 text-[10px] font-medium text-emerald-700">
+          <div className="flex items-center gap-1 text-[10px] font-medium text-forest-700">
             <MapPin className="h-3 w-3 shrink-0" />
             <span className="truncate">{place.district || "นครนายก"}</span>
           </div>
 
-          <h3 className="mt-0.5 line-clamp-1 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-emerald-700">
+          <h3 className="mt-0.5 line-clamp-1 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-forest-700">
             {place.name}
           </h3>
 
@@ -79,21 +79,21 @@ export function PlaceCard({ place, compact = false }: PlaceCardProps) {
         <div className="space-y-1.5 border-t border-slate-50 pt-2 text-[10px]">
           <div className="flex flex-wrap gap-1.5">
             {place.vibes?.slice(0, 2).map((vibe) => (
-              <span key={vibe} className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+              <span key={vibe} className="rounded-full bg-forest-50 px-2 py-0.5 text-[10px] font-semibold text-forest-700">
                 {vibe}
               </span>
             ))}
           </div>
           <span className="flex items-center gap-1.5 truncate text-slate-500">
-            <Clock3 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            <Clock3 className="h-3.5 w-3.5 shrink-0 text-forest-600" />
             <span className="truncate">{place.opening_hours || "โปรดตรวจสอบเวลาก่อนเดินทาง"}</span>
           </span>
           <div className="flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1.5 font-medium text-slate-600">
-              <Ticket className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+              <Ticket className="h-3.5 w-3.5 shrink-0 text-forest-600" />
               <span className="truncate">{place.fee || "เข้าชมฟรี"}</span>
             </span>
-            <span className="shrink-0 font-medium text-emerald-600 group-hover:underline">รายละเอียด →</span>
+            <span className="shrink-0 font-medium text-forest-600 group-hover:underline">รายละเอียด →</span>
           </div>
         </div>
       </div>

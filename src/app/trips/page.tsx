@@ -8,7 +8,7 @@ export default function TripsPage() {
   return (
     <div className="space-y-5 py-4">
       <div className="space-y-1">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-forest-600">
           <CalendarDays className="h-4 w-4" />
           <span>วางแผนทริปเที่ยวนครนายก</span>
         </div>
@@ -18,13 +18,13 @@ export default function TripsPage() {
         </p>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-3.5 text-xs text-emerald-900">
-        <Compass className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+      <div className="flex items-start gap-2.5 rounded-2xl border border-forest-100 bg-forest-50/70 p-3.5 text-xs text-forest-900">
+        <Compass className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
         <div className="space-y-0.5">
-          <span className="font-bold text-emerald-800">
+          <span className="font-bold text-forest-800">
             มี {curatedTrips.length} เส้นทางให้เลือก
           </span>
-          <p className="text-[11px] leading-relaxed text-emerald-950/80">
+          <p className="text-[11px] leading-relaxed text-forest-950/80">
             เปิดดูจุดแวะตามลำดับและนำทางไปแต่ละสถานที่ด้วยแผนที่ได้ทันที
           </p>
         </div>

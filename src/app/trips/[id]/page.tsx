@@ -49,7 +49,7 @@ export default async function TripDetailPage({ params }: TripPageProps) {
     <div className="space-y-5 pb-8 pt-2">
       <Link
         href="/trips"
-        className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 transition-colors hover:text-emerald-700"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 transition-colors hover:text-forest-700"
       >
         <ArrowLeft className="h-4 w-4" />
         กลับไปแผนเที่ยวแนะนำ
@@ -67,12 +67,12 @@ export default async function TripDetailPage({ params }: TripPageProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-black/20" />
         <div className="absolute bottom-4 left-4 right-4 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full bg-forest-600/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
               <Sparkles className="h-3 w-3 text-amber-300" />
               แผนเที่ยวแนะนำ
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
-              <Clock className="h-3 w-3 text-emerald-400" />
+              <Clock className="h-3 w-3 text-forest-400" />
               {trip.duration}
             </span>
           </div>
@@ -91,7 +91,7 @@ export default async function TripDetailPage({ params }: TripPageProps) {
           {trip.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700"
+              className="rounded-full bg-forest-50 px-2.5 py-1 text-[10px] font-semibold text-forest-700"
             >
               {tag}
             </span>
@@ -110,10 +110,10 @@ export default async function TripDetailPage({ params }: TripPageProps) {
               </div>
             </div>
           )}
-          <div className="flex items-center gap-2 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-2.5 text-xs text-emerald-900">
-            <MapPin className="h-4 w-4 shrink-0 text-emerald-600" />
+          <div className="flex items-center gap-2 rounded-2xl border border-forest-100 bg-forest-50/70 p-2.5 text-xs text-forest-900">
+            <MapPin className="h-4 w-4 shrink-0 text-forest-600" />
             <div>
-              <span className="block text-[10px] text-emerald-700/80">
+              <span className="block text-[10px] text-forest-700/80">
                 จำนวนจุดแวะ
               </span>
               <span className="font-bold">{trip.items.length} สถานที่</span>
@@ -142,7 +142,7 @@ export default async function TripDetailPage({ params }: TripPageProps) {
             href={routeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-md transition-colors hover:bg-emerald-700"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-forest-600 px-3.5 py-2 text-xs font-bold text-white shadow-md transition-colors hover:bg-forest-700"
           >
             <Navigation className="h-3.5 w-3.5" />
             นำทางทั้งทริป

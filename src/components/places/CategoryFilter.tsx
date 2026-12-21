@@ -36,7 +36,7 @@ export function CategoryFilter({
         className={cn(
           "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-95",
           selectedCategory === "all" || !selectedCategory
-            ? "bg-emerald-600 text-white shadow-sm"
+            ? "bg-forest-600 text-white shadow-sm"
             : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
         )}
       >
@@ -53,7 +53,7 @@ export function CategoryFilter({
             className={cn(
               "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-95",
               isSelected
-                ? "bg-emerald-600 text-white shadow-sm"
+                ? "bg-forest-600 text-white shadow-sm"
                 : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
             )}
           >

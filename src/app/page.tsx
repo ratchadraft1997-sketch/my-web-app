@@ -18,7 +18,7 @@ export default async function HomePage() {
   return (
     <div className="space-y-5 py-3">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900 p-4 text-white shadow-xl sm:p-6">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-600 via-forest-700 to-teal-900 p-4 text-white shadow-xl sm:p-6">
         <div className="relative z-10 space-y-3">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-amber-300" />
@@ -27,25 +27,25 @@ export default async function HomePage() {
 
           <h1 className="text-[1.6rem] font-black leading-tight tracking-tight sm:text-3xl">
             สัมผัสธรรมชาติใกล้กรุง <br />
-            <span className="text-emerald-300">เที่ยวนครนายก</span> กับเรา
+            <span className="text-forest-300">เที่ยวนครนายก</span> กับเรา
           </h1>
 
-          <p className="max-w-[18rem] text-[11px] leading-relaxed text-emerald-100/90 sm:text-sm">
+          <p className="max-w-[18rem] text-[11px] leading-relaxed text-forest-100/90 sm:text-sm">
             ค้นพบน้ำตก ภูเขา คาเฟ่สุดชิค และวางแผนทริปท่องเที่ยวได้ง่ายๆ ในแอปเดียว
           </p>
 
           <div className="pt-1">
             <Link
               href="/trips"
-              className="inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-[11px] font-bold text-emerald-800 shadow-md transition-all hover:bg-emerald-50 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-[11px] font-bold text-forest-800 shadow-md transition-all hover:bg-forest-50 active:scale-95"
             >
-              <ArrowRight className="h-4 w-4 text-emerald-600" />
+              <ArrowRight className="h-4 w-4 text-forest-600" />
               <span>ดูแผนเที่ยวแนะนำ</span>
             </Link>
           </div>
         </div>
 
-        <div className="pointer-events-none absolute -bottom-8 -right-8 h-28 w-28 rounded-full bg-emerald-500/20 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-8 -right-8 h-28 w-28 rounded-full bg-forest-500/20 blur-2xl" />
       </section>
 
       <section className="grid gap-3 sm:grid-cols-3">
@@ -54,7 +54,7 @@ export default async function HomePage() {
             title: "เที่ยวแนะนำ",
             desc: "เลือกเส้นทางที่เตรียมไว้ให้",
             action: "/trips",
-            accent: "bg-emerald-50 text-emerald-700",
+            accent: "bg-forest-50 text-forest-700",
           },
           {
             title: "ปั๊มน้ำมัน",
@@ -72,7 +72,7 @@ export default async function HomePage() {
           <Link
             key={item.title}
             href={item.action}
-            className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition-all hover:border-emerald-200 hover:shadow-md active:scale-[0.99]"
+            className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition-all hover:border-forest-200 hover:shadow-md active:scale-[0.99]"
           >
             <div className={`inline-flex rounded-full px-2 py-1 text-[10px] font-bold ${item.accent}`}>
               {item.title}
@@ -90,7 +90,7 @@ export default async function HomePage() {
           <h2 className="text-base font-bold text-slate-900">หมวดหมู่ท่องเที่ยว</h2>
           <Link
             href="/places"
-            className="flex items-center text-xs font-medium text-emerald-600 hover:text-emerald-700"
+            className="flex items-center text-xs font-medium text-forest-600 hover:text-forest-700"
           >
             <span>ดูทั้งหมด</span>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -102,7 +102,7 @@ export default async function HomePage() {
             <Link
               key={cat.id}
               href={`/places?category=${cat.slug}`}
-              className="flex shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white p-3.5 shadow-xs hover:border-emerald-200 active:scale-95 transition-all w-24 text-center"
+              className="flex shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white p-3.5 shadow-xs hover:border-forest-200 active:scale-95 transition-all w-24 text-center"
             >
               <span className="text-2xl mb-1">{cat.icon || "📍"}</span>
               <span className="text-[11px] font-semibold text-slate-700 line-clamp-1">
@@ -122,7 +122,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/places"
-            className="flex items-center text-xs font-medium text-emerald-600 hover:text-emerald-700"
+            className="flex items-center text-xs font-medium text-forest-600 hover:text-forest-700"
           >
             <span>ทั้งหมด</span>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -138,10 +138,10 @@ export default async function HomePage() {
         <div className="pt-2 text-center">
           <Link
             href="/places"
-            className="inline-flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs font-bold text-emerald-800 hover:bg-emerald-100 active:scale-98 transition-all"
+            className="inline-flex items-center gap-2 rounded-2xl border border-forest-200 bg-forest-50 px-5 py-3 text-xs font-bold text-forest-800 hover:bg-forest-100 active:scale-98 transition-all"
           >
             <span>สำรวจสถานที่ทั้งหมดในนครนายก ({featuredPlaces.length}+ แห่ง)</span>
-            <ArrowRight className="h-4 w-4 text-emerald-600" />
+            <ArrowRight className="h-4 w-4 text-forest-600" />
           </Link>
         </div>
       </section>

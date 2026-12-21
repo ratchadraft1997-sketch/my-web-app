@@ -36,7 +36,7 @@ export function PlaceSearchBar() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="ค้นหาน้ำตก คาเฟ่ วัด หรือสถานที่..."
-        className="h-11 w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-9 text-xs placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+        className="h-11 w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-9 text-xs placeholder:text-slate-400 focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-500/20 shadow-xs transition-all"
       />
       {query && (
         <button

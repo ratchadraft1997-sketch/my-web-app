@@ -40,7 +40,7 @@ export function VibeFilter({ selectedVibe }: VibeFilterProps) {
         className={cn(
           "rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all",
           !selectedVibe
-            ? "border-emerald-600 bg-emerald-600 text-white"
+            ? "border-forest-600 bg-forest-600 text-white"
             : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
         )}
       >
@@ -55,7 +55,7 @@ export function VibeFilter({ selectedVibe }: VibeFilterProps) {
             className={cn(
               "rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all",
               isSelected
-                ? "border-emerald-600 bg-emerald-600 text-white"
+                ? "border-forest-600 bg-forest-600 text-white"
                 : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
             )}
           >

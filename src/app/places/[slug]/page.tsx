@@ -136,7 +136,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
               </div>
             )}
             {place.crowd_level && (
-              <span className="rounded-full bg-emerald-500/90 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
+              <span className="rounded-full bg-forest-500/90 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
                 {place.crowd_level}
               </span>
             )}
@@ -151,7 +151,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
             href={place.image_credit.source_url}
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-emerald-700 underline underline-offset-2"
+            className="font-medium text-forest-700 underline underline-offset-2"
           >
             {place.image_credit.author} · Wikimedia Commons
           </a>
@@ -177,7 +177,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                   href={place.google_maps_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-medium text-emerald-700 underline underline-offset-2"
+                  className="font-medium text-forest-700 underline underline-offset-2"
                 >
                   ดูภาพสถานที่จริงบน Google Maps
                 </a>
@@ -195,7 +195,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
             href={place.data_source_url}
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-emerald-700 underline underline-offset-2"
+            className="font-medium text-forest-700 underline underline-offset-2"
           >
             OpenStreetMap contributors
           </a>
@@ -203,11 +203,11 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
       )}
 
       {place.highlight && (
-        <div className="flex items-start gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 text-xs text-emerald-900 shadow-xs">
-          <Sparkles className="h-5 w-5 shrink-0 text-emerald-600 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-2xl border border-forest-100 bg-forest-50/70 p-4 text-xs text-forest-900 shadow-xs">
+          <Sparkles className="h-5 w-5 shrink-0 text-forest-600 mt-0.5" />
           <div className="space-y-0.5">
-            <span className="font-bold text-emerald-800">ไฮไลท์ประจำสถานที่</span>
-            <p className="leading-relaxed text-emerald-950/80">{place.highlight}</p>
+            <span className="font-bold text-forest-800">ไฮไลท์ประจำสถานที่</span>
+            <p className="leading-relaxed text-forest-950/80">{place.highlight}</p>
           </div>
         </div>
       )}
@@ -215,10 +215,10 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
       <div className="grid gap-3 sm:grid-cols-2">
         <Card className="space-y-2">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <Clock className="h-4 w-4 text-emerald-600" />
+            <Clock className="h-4 w-4 text-forest-600" />
             <span>Weather & best visit</span>
           </div>
-          <div className="rounded-2xl bg-emerald-50 p-3 text-xs text-emerald-900">
+          <div className="rounded-2xl bg-forest-50 p-3 text-xs text-forest-900">
             <div className="font-bold">อากาศแนะนำ</div>
             <p className="mt-1 leading-relaxed">{weatherSummary}</p>
           </div>
@@ -236,12 +236,12 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
         <Card className="space-y-2">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <MapPin className="h-4 w-4 text-emerald-600" />
+            <MapPin className="h-4 w-4 text-forest-600" />
             <span>Nearby highlights</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {nearbyHighlights.map((item) => (
-              <span key={item} className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800">
+              <span key={item} className="rounded-full border border-forest-200 bg-forest-50 px-2.5 py-1 text-[11px] font-medium text-forest-800">
                 {item}
               </span>
             ))}
@@ -255,7 +255,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
       <Card className="space-y-3">
         <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-          <Sparkles className="h-4 w-4 text-emerald-600" />
+          <Sparkles className="h-4 w-4 text-forest-600" />
           <span>Nearby Recommendations</span>
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
@@ -283,7 +283,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
         <h2 className="text-base font-bold text-slate-900 mb-3">ข้อมูลที่เป็นประโยชน์</h2>
         <div className="space-y-3.5 text-xs sm:text-sm">
           <div className="flex items-start gap-3 border-b border-slate-50 pb-3">
-            <Clock className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+            <Clock className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
             <div className="flex-1">
               <span className="font-medium text-slate-400 block text-[11px]">เวลาเปิด - ปิด</span>
               <span className="font-semibold text-slate-800">{place.opening_hours || "เปิดทุกวัน"}</span>
@@ -291,7 +291,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           </div>
 
           <div className="flex items-start gap-3 border-b border-slate-50 pb-3">
-            <Ticket className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+            <Ticket className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
             <div className="flex-1">
               <span className="font-medium text-slate-400 block text-[11px]">ค่าเข้าชม / ค่าบริการ</span>
               <span className="font-semibold text-slate-800">{place.fee || "ไม่มีค่าเข้าชม"}</span>
@@ -300,10 +300,10 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
           {place.phone && (
             <div className="flex items-start gap-3 border-b border-slate-50 pb-3">
-              <Phone className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+              <Phone className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
               <div className="flex-1">
                 <span className="font-medium text-slate-400 block text-[11px]">เบอร์โทรศัพท์</span>
-                <a href={`tel:${place.phone}`} className="font-semibold text-emerald-600 hover:underline">
+                <a href={`tel:${place.phone}`} className="font-semibold text-forest-600 hover:underline">
                   {place.phone}
                 </a>
               </div>
@@ -311,7 +311,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           )}
 
           <div className="flex items-start gap-3">
-            <MapPin className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+            <MapPin className="h-4 w-4 shrink-0 text-forest-600 mt-0.5" />
             <div className="flex-1">
               <span className="font-medium text-slate-400 block text-[11px]">ที่อยู่ / อำเภอ</span>
               <span className="font-semibold text-slate-800">
