@@ -2,99 +2,98 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock3, Star, MapPin, Ticket } from "lucide-react";
 import { Place } from "@/types/database";
+import { cn } from "@/lib/utils";
 
 interface PlaceCardProps {
   place: Place;
   compact?: boolean;
+  className?: string;
 }
 
-export function PlaceCard({ place, compact = false }: PlaceCardProps) {
+export function PlaceCard({ place, compact = false, className }: PlaceCardProps) {
   return (
     <Link
       href={`/places/${place.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all hover:shadow-md active:scale-[0.99]"
+      className={cn(
+        "group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_6px_24px_-12px_rgba(20,67,46,0.35)] ring-1 ring-sand-dark/50 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-14px_rgba(20,67,46,0.45)] active:scale-[0.99]",
+        className
+      )}
     >
-      {/* Cover Image Container */}
-      <div className={`relative w-full overflow-hidden bg-slate-100 ${compact ? "h-32" : "h-40"}`}>
-        <Image
-          src={place.cover_image}
-          alt={place.name}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+      <div
+        className={cn(
+          "relative w-full overflow-hidden bg-gradient-to-br from-forest-600 to-forest-900",
+          compact ? "aspect-[16/10]" : "aspect-[4/3]"
+        )}
+      >
+        {place.cover_image && (
+          <Image
+            src={place.cover_image}
+            alt={place.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/10" />
 
-        {/* Rating Badge */}
+        {place.category && (
+          <div className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-forest-900 shadow-sm backdrop-blur-md">
+            <span aria-hidden>{place.category.icon}</span>
+            <span className="max-w-[9rem] truncate">{place.category.name}</span>
+          </div>
+        )}
+
         {place.rating > 0 && (
-          <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-slate-900/80 px-2 py-0.5 text-xs font-bold text-amber-300 backdrop-blur-md shadow-xs">
-            <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
+          <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-md">
+            <Star className="h-3.5 w-3.5 fill-sun text-sun" />
             <span>{place.rating.toFixed(1)}</span>
           </div>
         )}
 
-        {/* Category Badge */}
-        {place.category && (
-          <div className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-slate-800 backdrop-blur-md shadow-xs">
-            <span>{place.category.icon}</span>
-            <span>{place.category.name}</span>
-          </div>
-        )}
-
-        {place.crowd_level && (
-          <div className="absolute bottom-2.5 left-2.5 rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
-            {place.crowd_level}
-          </div>
-        )}
-      </div>
-
-      <div className="truncate border-b border-slate-100 bg-slate-50 px-3 py-1 text-[9px] text-slate-500">
-        {place.image_credit
-          ? `ภาพ: ${place.image_credit.author} · ${place.image_credit.license}`
-          : place.cover_image.startsWith("/places/")
-            ? "ภาพถ่ายจากผู้ใช้"
-            : place.data_source_url
-              ? "ภาพประกอบ · ข้อมูลตำแหน่ง OpenStreetMap"
-              : "ภาพประกอบ"}
-      </div>
-
-      {/* Content Container */}
-      <div className="flex flex-1 flex-col justify-between space-y-2 p-3">
-        <div>
-          <div className="flex items-center gap-1 text-[10px] font-medium text-forest-700">
-            <MapPin className="h-3 w-3 shrink-0" />
+        <div className="absolute inset-x-0 bottom-0 p-4">
+          <div className="flex items-center gap-1 text-xs font-medium text-white/85">
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{place.district || "นครนายก"}</span>
+            {place.crowd_level && (
+              <>
+                <span aria-hidden className="mx-1 text-white/50">•</span>
+                <span className="truncate">{place.crowd_level}</span>
+              </>
+            )}
           </div>
-
-          <h3 className="mt-0.5 line-clamp-1 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-forest-700">
+          <h3 className="mt-0.5 line-clamp-2 text-lg font-bold leading-snug text-white drop-shadow-sm">
             {place.name}
           </h3>
-
-          {place.highlight && (
-            <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-500">
-              {place.highlight}
-            </p>
-          )}
         </div>
+      </div>
 
-        <div className="space-y-1.5 border-t border-slate-50 pt-2 text-[10px]">
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
+        {place.highlight && !compact && (
+          <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{place.highlight}</p>
+        )}
+
+        {place.vibes && place.vibes.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
-            {place.vibes?.slice(0, 2).map((vibe) => (
-              <span key={vibe} className="rounded-full bg-forest-50 px-2 py-0.5 text-[10px] font-semibold text-forest-700">
+            {place.vibes.slice(0, 3).map((vibe) => (
+              <span
+                key={vibe}
+                className="rounded-full bg-forest-50 px-2.5 py-0.5 text-xs font-medium text-forest-700"
+              >
                 {vibe}
               </span>
             ))}
           </div>
-          <span className="flex items-center gap-1.5 truncate text-slate-500">
-            <Clock3 className="h-3.5 w-3.5 shrink-0 text-forest-600" />
-            <span className="truncate">{place.opening_hours || "โปรดตรวจสอบเวลาก่อนเดินทาง"}</span>
+        )}
+
+        <div className="mt-auto grid grid-cols-2 gap-2 border-t border-sand pt-2.5 text-[13px] text-slate-600">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <Clock3 className="h-4 w-4 shrink-0 text-forest-600" />
+            <span className="truncate">{place.opening_hours || "ตรวจสอบเวลาก่อนไป"}</span>
           </span>
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex min-w-0 items-center gap-1.5 font-medium text-slate-600">
-              <Ticket className="h-3.5 w-3.5 shrink-0 text-forest-600" />
-              <span className="truncate">{place.fee || "เข้าชมฟรี"}</span>
-            </span>
-            <span className="shrink-0 font-medium text-forest-600 group-hover:underline">รายละเอียด →</span>
-          </div>
+          <span className="flex min-w-0 items-center gap-1.5">
+            <Ticket className="h-4 w-4 shrink-0 text-forest-600" />
+            <span className="truncate">{place.fee || "เข้าชมฟรี"}</span>
+          </span>
         </div>
       </div>
     </Link>

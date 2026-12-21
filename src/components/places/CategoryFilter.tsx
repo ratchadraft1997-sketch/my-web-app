@@ -30,14 +30,14 @@ export function CategoryFilter({
   };
 
   return (
-    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1">
+    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1.5">
       <Link
         href={buildHref("all")}
         className={cn(
-          "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-95",
+          "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-all active:scale-95",
           selectedCategory === "all" || !selectedCategory
-            ? "bg-forest-600 text-white shadow-sm"
-            : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+            ? "bg-forest-700 text-white shadow-md shadow-forest-900/20"
+            : "bg-white text-slate-700 ring-1 ring-sand-dark hover:bg-forest-50"
         )}
       >
         <span>🌟</span>
@@ -51,10 +51,10 @@ export function CategoryFilter({
             key={cat.id}
             href={buildHref(cat.slug)}
             className={cn(
-              "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-95",
+              "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-all active:scale-95",
               isSelected
-                ? "bg-forest-600 text-white shadow-sm"
-                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                ? "bg-forest-700 text-white shadow-md shadow-forest-900/20"
+                : "bg-white text-slate-700 ring-1 ring-sand-dark hover:bg-forest-50"
             )}
           >
             <span>{cat.icon}</span>

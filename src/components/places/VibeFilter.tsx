@@ -38,10 +38,10 @@ export function VibeFilter({ selectedVibe }: VibeFilterProps) {
       <Link
         href={buildHref(null)}
         className={cn(
-          "rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all",
+          "rounded-full border px-3.5 py-2 text-sm font-semibold transition-all",
           !selectedVibe
-            ? "border-forest-600 bg-forest-600 text-white"
-            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+            ? "border-forest-700 bg-forest-700 text-white"
+            : "border-sand-dark bg-white text-slate-700 hover:bg-forest-50"
         )}
       >
         ทุกสไตล์
@@ -53,10 +53,10 @@ export function VibeFilter({ selectedVibe }: VibeFilterProps) {
             key={vibe}
             href={buildHref(vibe)}
             className={cn(
-              "rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all",
+              "rounded-full border px-3.5 py-2 text-sm font-semibold transition-all",
               isSelected
-                ? "border-forest-600 bg-forest-600 text-white"
-                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                ? "border-forest-700 bg-forest-700 text-white"
+                : "border-sand-dark bg-white text-slate-700 hover:bg-forest-50"
             )}
           >
             {vibe}
