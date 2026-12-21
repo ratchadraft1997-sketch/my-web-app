@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Nakhon Nayok",
+    title: "เที่ยวนครนายก",
   },
   formatDetection: {
     telephone: false,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#185338",
+  themeColor: "#fbf8f1",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

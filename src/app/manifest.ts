@@ -2,24 +2,19 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nakhon Nayok Trip - ท่องเที่ยวนครนายก",
-    short_name: "Nakhon Nayok",
+    name: "เที่ยวนครนายก - Nakhon Nayok Trip",
+    short_name: "เที่ยวนครนายก",
     description: "แอปพลิเคชันแนะนำสถานที่ท่องเที่ยวและวางแผนทริปจังหวัดนครนายก",
     start_url: "/",
+    scope: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#F97316",
+    orientation: "portrait",
+    background_color: "#fbf8f1",
+    theme_color: "#fbf8f1",
     icons: [
-      {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-      },
-      {
-        src: "/icon.svg",
-        sizes: "192x192 512x512",
-        type: "image/svg+xml",
-      },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
     ],
   };
 }
