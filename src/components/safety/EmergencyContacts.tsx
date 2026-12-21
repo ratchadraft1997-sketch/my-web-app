@@ -27,26 +27,26 @@ const emergencyContacts = [
 
 export function EmergencyContacts({ compact = false }: { compact?: boolean }) {
   return (
-    <section className={compact ? "" : "rounded-3xl border border-rose-100 bg-rose-50/60 p-4 shadow-xs"} aria-labelledby="emergency-heading">
+    <section className={compact ? "" : "rounded-3xl border border-rose-100 bg-rose-50/60 p-5 shadow-xs"} aria-labelledby="emergency-heading">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h2 id="emergency-heading" className="text-base font-bold text-slate-900">ติดต่อฉุกเฉิน</h2>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">หากมีอันตราย โทรได้ทันที พร้อมแจ้งตำแหน่งหรือพิกัด Google Maps</p>
+          <h2 id="emergency-heading" className="text-base font-bold text-forest-950">ติดต่อฉุกเฉิน</h2>
+          <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">หากมีอันตราย โทรได้ทันที พร้อมแจ้งตำแหน่งหรือพิกัด Google Maps</p>
         </div>
         {!compact && (
-          <Link href="/places?category=hospitals" className="shrink-0 text-[11px] font-semibold text-forest-700 hover:underline">
+          <Link href="/places?category=hospitals" className="shrink-0 text-[13px] font-semibold text-forest-700 hover:underline">
             หา รพ. ใกล้ฉัน
           </Link>
         )}
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {emergencyContacts.map(({ label, number, description, icon: Icon, tone }) => (
-          <a key={number} href={`tel:${number}`} className={`group flex items-center gap-3 rounded-2xl px-3.5 py-3 text-white shadow-sm transition-colors ${tone}`}>
+          <a key={number} href={`tel:${number}`} className={`group flex items-center gap-3 rounded-2xl px-4 py-3 text-white shadow-sm transition-colors ${tone}`}>
             <Icon className="h-5 w-5 shrink-0" />
             <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-medium text-white/85">{label}</span>
+              <span className="block text-xs font-medium text-white/90">{label}</span>
               <span className="block text-lg font-black leading-tight">{number}</span>
-              <span className="block truncate text-[10px] text-white/80">{description}</span>
+              <span className="block truncate text-xs text-white/85">{description}</span>
             </span>
             <ArrowUpRight className="h-4 w-4 shrink-0 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>

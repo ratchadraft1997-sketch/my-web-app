@@ -12,7 +12,7 @@ export function AppLogo({ size }: AppLogoProps) {
       width={size}
       height={size}
       className="shrink-0 rounded-xl shadow-sm"
-      priority
+      preload
     />
   );
 }

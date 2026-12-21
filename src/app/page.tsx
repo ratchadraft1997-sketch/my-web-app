@@ -1,111 +1,110 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  Sparkles,
-  ChevronRight,
-  ArrowRight,
-} from "lucide-react";
+import { ChevronRight, Search, Fuel, Hospital, Route } from "lucide-react";
 import { getCategories } from "@/lib/services/categories";
 import { getPlaces } from "@/lib/services/places";
+import { getCuratedTrips } from "@/lib/services/trips";
+import { getVerifiedPlacePhoto } from "@/lib/data/placesData";
 import { PlaceCard } from "@/components/places/PlaceCard";
+import { CuratedTripCard } from "@/components/trips/CuratedTripCard";
 import { EmergencyContacts } from "@/components/safety/EmergencyContacts";
+
+const PRACTICAL_SLUGS = new Set(["hospitals", "police", "gas-stations"]);
+
+function SectionHeader({ title, subtitle, href, linkLabel = "ดูทั้งหมด" }: {
+  title: string;
+  subtitle?: string;
+  href?: string;
+  linkLabel?: string;
+}) {
+  return (
+    <div className="flex items-end justify-between gap-3">
+      <div>
+        <h2 className="text-xl font-bold text-forest-950">{title}</h2>
+        {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
+      </div>
+      {href && (
+        <Link
+          href={href}
+          className="flex shrink-0 items-center text-sm font-semibold text-forest-700 hover:text-forest-900"
+        >
+          <span>{linkLabel}</span>
+          <ChevronRight className="h-4 w-4" />
+        </Link>
+      )}
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const [categories, featuredPlaces] = await Promise.all([
     getCategories(),
     getPlaces({ featuredOnly: true }),
   ]);
+  const curatedTrips = getCuratedTrips();
+  const heroCredit = getVerifiedPlacePhoto("ka-ang-waterfall")?.credit;
+  const travelCategories = categories.filter((cat) => !PRACTICAL_SLUGS.has(cat.slug));
 
   return (
-    <div className="space-y-5 py-3">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-600 via-forest-700 to-teal-900 p-4 text-white shadow-xl sm:p-6">
-        <div className="relative z-10 space-y-3">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-            <span>ยินดีต้อนรับสู่นครนายก</span>
-          </div>
+    <div className="space-y-9 pb-4">
+      {/* Hero */}
+      <section className="relative -mx-4 overflow-hidden sm:mx-0 sm:mt-4 sm:rounded-[2rem]">
+        <div className="relative h-[26rem] w-full sm:h-[28rem]">
+          <Image
+            src="/places/ka-ang-waterfall.jpg"
+            alt="น้ำตกกะอาง นครนายก"
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(max-width: 768px) 100vw, 672px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/40 via-forest-950/10 to-forest-950/90" />
+        </div>
 
-          <h1 className="text-[1.6rem] font-black leading-tight tracking-tight sm:text-3xl">
-            สัมผัสธรรมชาติใกล้กรุง <br />
-            <span className="text-forest-300">เที่ยวนครนายก</span> กับเรา
+        <div className="absolute inset-x-0 bottom-0 space-y-4 p-5 pb-6">
+          <span className="inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+            ห่างกรุงเทพฯ เพียง 2 ชั่วโมง
+          </span>
+          <h1 className="text-[2rem] font-bold leading-[1.2] text-white drop-shadow sm:text-4xl">
+            น้ำตก ขุนเขา
+            <br />
+            <span className="text-sun">และคาเฟ่ริมธาร</span>
           </h1>
-
-          <p className="max-w-[18rem] text-[11px] leading-relaxed text-forest-100/90 sm:text-sm">
-            ค้นพบน้ำตก ภูเขา คาเฟ่สุดชิค และวางแผนทริปท่องเที่ยวได้ง่ายๆ ในแอปเดียว
+          <p className="max-w-sm text-[15px] leading-relaxed text-white/90">
+            วางแผนทริปนครนายกของคุณ ค้นหาที่เที่ยว ดูเส้นทางแนะนำ แล้วออกเดินทางได้เลย
           </p>
 
-          <div className="pt-1">
-            <Link
-              href="/trips"
-              className="inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-[11px] font-bold text-forest-800 shadow-md transition-all hover:bg-forest-50 active:scale-95"
-            >
-              <ArrowRight className="h-4 w-4 text-forest-600" />
-              <span>ดูแผนเที่ยวแนะนำ</span>
-            </Link>
-          </div>
-        </div>
-
-        <div className="pointer-events-none absolute -bottom-8 -right-8 h-28 w-28 rounded-full bg-forest-500/20 blur-2xl" />
-      </section>
-
-      <section className="grid gap-3 sm:grid-cols-3">
-        {[
-          {
-            title: "เที่ยวแนะนำ",
-            desc: "เลือกเส้นทางที่เตรียมไว้ให้",
-            action: "/trips",
-            accent: "bg-forest-50 text-forest-700",
-          },
-          {
-            title: "ปั๊มน้ำมัน",
-            desc: "ค้นหาปั๊มใกล้นครนายก",
-            action: "/places?category=gas-stations",
-            accent: "bg-sky-50 text-sky-700",
-          },
-          {
-            title: "เลือกสถานที่",
-            desc: "ค้นหาจุดเช็คอินที่ใช่",
-            action: "/places",
-            accent: "bg-amber-50 text-amber-700",
-          },
-        ].map((item) => (
-          <Link
-            key={item.title}
-            href={item.action}
-            className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition-all hover:border-forest-200 hover:shadow-md active:scale-[0.99]"
-          >
-            <div className={`inline-flex rounded-full px-2 py-1 text-[10px] font-bold ${item.accent}`}>
-              {item.title}
-            </div>
-            <div className="mt-2 text-sm font-bold text-slate-900">{item.desc}</div>
-          </Link>
-        ))}
-      </section>
-
-      <EmergencyContacts />
-
-      {/* Categories Horizontal Scroll */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-slate-900">หมวดหมู่ท่องเที่ยว</h2>
           <Link
             href="/places"
-            className="flex items-center text-xs font-medium text-forest-600 hover:text-forest-700"
+            className="flex h-13 items-center gap-3 rounded-full bg-white px-5 text-[15px] text-slate-400 shadow-lg transition-transform active:scale-[0.99]"
           >
-            <span>ดูทั้งหมด</span>
-            <ChevronRight className="h-3.5 w-3.5" />
+            <Search className="h-5 w-5 text-forest-600" />
+            <span>อยากไปเที่ยวที่ไหนดี?</span>
           </Link>
         </div>
 
-        <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 py-1">
-          {categories.map((cat) => (
+        {heroCredit && (
+          <span className="absolute right-3 top-3 rounded-full bg-black/30 px-2 py-0.5 text-[11px] text-white/80 backdrop-blur-sm">
+            ภาพ: {heroCredit.author} · {heroCredit.license}
+          </span>
+        )}
+      </section>
+
+      {/* Categories */}
+      <section className="space-y-4">
+        <SectionHeader title="เที่ยวแบบไหนดี" href="/places" />
+        <div className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 pb-1">
+          {travelCategories.map((cat) => (
             <Link
               key={cat.id}
               href={`/places?category=${cat.slug}`}
-              className="flex shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white p-3.5 shadow-xs hover:border-forest-200 active:scale-95 transition-all w-24 text-center"
+              className="group flex w-20 shrink-0 flex-col items-center gap-2 text-center"
             >
-              <span className="text-2xl mb-1">{cat.icon || "📍"}</span>
-              <span className="text-[11px] font-semibold text-slate-700 line-clamp-1">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-3xl shadow-[0_6px_18px_-10px_rgba(20,67,46,0.5)] ring-1 ring-sand-dark/70 transition-all group-hover:bg-forest-50 group-active:scale-95">
+                {cat.icon || "📍"}
+              </span>
+              <span className="line-clamp-2 text-[13px] font-medium leading-tight text-slate-700">
                 {cat.name}
               </span>
             </Link>
@@ -113,37 +112,64 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured Places */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">สถานที่ยอดนิยม แนะนำ</h2>
-            <p className="text-[11px] text-slate-500">จุดเช็คอินไฮไลท์ที่ไม่ควรพลาด</p>
-          </div>
-          <Link
-            href="/places"
-            className="flex items-center text-xs font-medium text-forest-600 hover:text-forest-700"
-          >
-            <span>ทั้งหมด</span>
-            <ChevronRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {featuredPlaces.slice(0, 4).map((place) => (
-            <PlaceCard key={place.id} place={place} />
+      {/* Featured places */}
+      <section className="space-y-4">
+        <SectionHeader
+          title="ที่เที่ยวยอดนิยม"
+          subtitle="ไฮไลท์ที่ไม่ควรพลาดในนครนายก"
+          href="/places"
+        />
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3">
+          {featuredPlaces.slice(0, 8).map((place) => (
+            <PlaceCard
+              key={place.id}
+              place={place}
+              compact
+              className="w-[17.5rem] shrink-0 snap-start"
+            />
           ))}
         </div>
+      </section>
 
-        <div className="pt-2 text-center">
+      {/* Curated trips */}
+      {curatedTrips.length > 0 && (
+        <section className="space-y-4">
+          <SectionHeader
+            title="แผนเที่ยวแนะนำ"
+            subtitle="เส้นทางที่จัดไว้ให้แล้ว แค่เลือกแล้วไป"
+            href="/trips"
+          />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {curatedTrips.slice(0, 2).map((trip) => (
+              <CuratedTripCard key={trip.id} trip={trip} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Practical info */}
+      <section className="space-y-4 rounded-[2rem] bg-sand p-5">
+        <div className="flex items-center gap-2">
+          <Route className="h-5 w-5 text-forest-700" />
+          <h2 className="text-lg font-bold text-forest-950">ข้อมูลสำคัญระหว่างทาง</h2>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
           <Link
-            href="/places"
-            className="inline-flex items-center gap-2 rounded-2xl border border-forest-200 bg-forest-50 px-5 py-3 text-xs font-bold text-forest-800 hover:bg-forest-100 active:scale-98 transition-all"
+            href="/places?category=gas-stations"
+            className="flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-sm transition-colors hover:bg-forest-50"
           >
-            <span>สำรวจสถานที่ทั้งหมดในนครนายก ({featuredPlaces.length}+ แห่ง)</span>
-            <ArrowRight className="h-4 w-4 text-forest-600" />
+            <Fuel className="h-6 w-6 shrink-0 text-forest-600" />
+            <span className="text-sm font-semibold text-slate-800">ปั๊มน้ำมัน</span>
+          </Link>
+          <Link
+            href="/places?category=hospitals"
+            className="flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-sm transition-colors hover:bg-forest-50"
+          >
+            <Hospital className="h-6 w-6 shrink-0 text-rose-600" />
+            <span className="text-sm font-semibold text-slate-800">โรงพยาบาล</span>
           </Link>
         </div>
+        <EmergencyContacts compact />
       </section>
     </div>
   );
