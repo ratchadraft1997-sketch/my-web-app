@@ -6,32 +6,32 @@ export default function TripsPage() {
   const curatedTrips = getCuratedTrips();
 
   return (
-    <div className="space-y-5 py-4">
+    <div className="space-y-6 py-5">
       <div className="space-y-1">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-forest-600">
+        <div className="flex items-center gap-1.5 text-sm font-semibold text-forest-600">
           <CalendarDays className="h-4 w-4" />
           <span>วางแผนทริปเที่ยวนครนายก</span>
         </div>
-        <h1 className="text-2xl font-black text-slate-900">แผนเที่ยวแนะนำ</h1>
-        <p className="max-w-md text-xs text-slate-500">
+        <h1 className="text-[1.75rem] font-bold leading-tight text-forest-950">แผนเที่ยวแนะนำ</h1>
+        <p className="max-w-md text-[15px] text-slate-600">
           เลือกเส้นทางที่เหมาะกับเวลาและสไตล์การเดินทางของคุณ
         </p>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-2xl border border-forest-100 bg-forest-50/70 p-3.5 text-xs text-forest-900">
-        <Compass className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
+      <div className="flex items-start gap-2.5 rounded-3xl bg-forest-800 p-5 text-sm text-white">
+        <Compass className="mt-0.5 h-5 w-5 shrink-0 text-forest-200" />
         <div className="space-y-0.5">
-          <span className="font-bold text-forest-800">
+          <span className="text-base font-semibold">
             มี {curatedTrips.length} เส้นทางให้เลือก
           </span>
-          <p className="text-[11px] leading-relaxed text-forest-950/80">
+          <p className="leading-relaxed text-forest-100">
             เปิดดูจุดแวะตามลำดับและนำทางไปแต่ละสถานที่ด้วยแผนที่ได้ทันที
           </p>
         </div>
-        <Sparkles className="ml-auto mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+        <Sparkles className="ml-auto mt-0.5 h-5 w-5 shrink-0 text-sun" />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {curatedTrips.map((trip) => (
           <CuratedTripCard key={trip.id} trip={trip} />
         ))}

@@ -85,7 +85,7 @@ export default async function HomePage() {
         </div>
 
         {heroCredit && (
-          <span className="absolute right-3 top-3 rounded-full bg-black/30 px-2 py-0.5 text-[11px] text-white/80 backdrop-blur-sm">
+          <span className="absolute right-3 top-3 rounded-full bg-black/30 px-2.5 py-0.5 text-xs text-white/85 backdrop-blur-sm">
             ภาพ: {heroCredit.author} · {heroCredit.license}
           </span>
         )}

@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="space-y-1">
         <span className="text-4xl font-black text-forest-600">404</span>
         <h2 className="text-lg font-bold text-slate-900">ไม่พบหน้าที่คุณต้องการ</h2>
-        <p className="text-xs text-slate-500 max-w-xs">
+        <p className="text-sm text-slate-500 max-w-xs">
           หน้าที่คุณกำลังค้นหาอาจถูกย้าย ลบ หรือไม่มีอยู่ในระบบ
         </p>
       </div>

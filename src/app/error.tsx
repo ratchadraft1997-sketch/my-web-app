@@ -22,7 +22,7 @@ export default function Error({
       </div>
       <div className="space-y-1">
         <h2 className="text-lg font-bold text-slate-900">เกิดข้อผิดพลาดในการโหลดหน้าเว็บ</h2>
-        <p className="text-xs text-slate-500 max-w-xs">
+        <p className="text-sm text-slate-500 max-w-xs">
           ระบบพบปัญหาชั่วคราว กรุณากดปุ่มด้านล่างเพื่อลองใหม่อีกครั้ง
         </p>
       </div>
