@@ -183,6 +183,7 @@ const LOCAL_PLACE_PHOTOS: Record<string, string> = {
   "ongkharak-police-station": "/places/ongkharak-police-station.webp",
   "ban-na-police-station": "/places/ban-na-police-station.jpg",
   "pak-phli-police-station": "/places/pak-phli-police-station.webp",
+  "rafting-huai-luek": "/places/rafting-huai-luek.jpg",
 };
 
 export function getVerifiedPlacePhoto(slug: string) {
