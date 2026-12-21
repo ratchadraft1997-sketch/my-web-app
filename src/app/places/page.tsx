@@ -34,11 +34,11 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
     <div className="space-y-5 py-5">
       {/* Page Header */}
       <div className="space-y-1">
-        <div className="flex items-center gap-1.5 text-sm font-semibold text-forest-600">
+        <div className="flex items-center gap-1.5 text-sm font-semibold text-brand-600">
           <Compass className="h-4 w-4" />
           <span>สำรวจนครนายก</span>
         </div>
-        <h1 className="text-[1.75rem] font-bold leading-tight text-forest-950">
+        <h1 className="text-[1.75rem] font-bold leading-tight text-brand-950">
           {category && category !== "all"
             ? categories.find((c) => c.slug === category)?.name || "สถานที่ท่องเที่ยว"
             : "สถานที่ท่องเที่ยวทั้งหมด"}
@@ -61,7 +61,7 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
       {/* Results Header & Counter */}
       <div className="flex items-center justify-between pt-2">
         <span className="text-sm font-medium text-slate-600">
-          พบทั้งหมด <span className="text-forest-600 font-bold">{places.length}</span> แห่ง
+          พบทั้งหมด <span className="text-brand-600 font-bold">{places.length}</span> แห่ง
         </span>
         {q && (
           <span className="text-sm text-slate-500">{`คำค้นหา: "${q}"`}</span>

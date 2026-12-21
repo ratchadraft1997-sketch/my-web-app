@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Clock3, Star, MapPin, Ticket } from "lucide-react";
 import { Place } from "@/types/database";
 import { cn } from "@/lib/utils";
+import { CategoryIcon } from "@/components/places/CategoryIcon";
 
 interface PlaceCardProps {
   place: Place;
@@ -15,13 +16,13 @@ export function PlaceCard({ place, compact = false, className }: PlaceCardProps)
     <Link
       href={`/places/${place.slug}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_6px_24px_-12px_rgba(20,67,46,0.35)] ring-1 ring-sand-dark/50 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-14px_rgba(20,67,46,0.45)] active:scale-[0.99]",
+        "group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_6px_24px_-12px_rgba(30,64,175,0.35)] ring-1 ring-sand-dark/50 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-14px_rgba(30,64,175,0.45)] active:scale-[0.99]",
         className
       )}
     >
       <div
         className={cn(
-          "relative w-full overflow-hidden bg-gradient-to-br from-forest-600 to-forest-900",
+          "relative w-full overflow-hidden bg-gradient-to-br from-brand-600 to-brand-900",
           compact ? "aspect-[16/10]" : "aspect-[4/3]"
         )}
       >
@@ -37,8 +38,8 @@ export function PlaceCard({ place, compact = false, className }: PlaceCardProps)
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/10" />
 
         {place.category && (
-          <div className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-forest-900 shadow-sm backdrop-blur-md">
-            <span aria-hidden>{place.category.icon}</span>
+          <div className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-brand-900 shadow-sm backdrop-blur-md">
+            <CategoryIcon slug={place.category.slug} size="sm" />
             <span className="max-w-[9rem] truncate">{place.category.name}</span>
           </div>
         )}
@@ -77,7 +78,7 @@ export function PlaceCard({ place, compact = false, className }: PlaceCardProps)
             {place.vibes.slice(0, 3).map((vibe) => (
               <span
                 key={vibe}
-                className="rounded-full bg-forest-50 px-2.5 py-0.5 text-xs font-medium text-forest-700"
+                className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700"
               >
                 {vibe}
               </span>
@@ -87,11 +88,11 @@ export function PlaceCard({ place, compact = false, className }: PlaceCardProps)
 
         <div className="mt-auto grid grid-cols-2 gap-2 border-t border-sand pt-2.5 text-[13px] text-slate-600">
           <span className="flex min-w-0 items-center gap-1.5">
-            <Clock3 className="h-4 w-4 shrink-0 text-forest-600" />
+            <Clock3 className="h-4 w-4 shrink-0 text-brand-600" />
             <span className="truncate">{place.opening_hours || "ตรวจสอบเวลาก่อนไป"}</span>
           </span>
           <span className="flex min-w-0 items-center gap-1.5">
-            <Ticket className="h-4 w-4 shrink-0 text-forest-600" />
+            <Ticket className="h-4 w-4 shrink-0 text-brand-600" />
             <span className="truncate">{place.fee || "เข้าชมฟรี"}</span>
           </span>
         </div>

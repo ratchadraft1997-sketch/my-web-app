@@ -15,10 +15,10 @@ export function TripTimeline({ items }: { items: TripPlaceItem[] }) {
   }
 
   return (
-    <div className="relative space-y-4 pl-10 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:border-l-2 before:border-dashed before:border-forest-200">
+    <div className="relative space-y-4 pl-10 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:border-l-2 before:border-dashed before:border-brand-200">
       {items.map((item, index) => (
         <div key={item.id} className="relative">
-          <div className="absolute -left-10 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-forest-700 text-sm font-bold text-white shadow-md ring-4 ring-cream">
+          <div className="absolute -left-10 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white shadow-md ring-4 ring-cream">
             {index + 1}
           </div>
 
@@ -26,7 +26,7 @@ export function TripTimeline({ items }: { items: TripPlaceItem[] }) {
             <div className="flex gap-3.5">
               <Link
                 href={`/places/${item.placeSlug}`}
-                className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-forest-600 to-forest-900 sm:h-28 sm:w-32"
+                className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-brand-900 sm:h-28 sm:w-32"
               >
                 <Image
                   src={item.coverImage}
@@ -44,14 +44,14 @@ export function TripTimeline({ items }: { items: TripPlaceItem[] }) {
 
               <div className="min-w-0 flex-1 space-y-1.5">
                 {item.timeSlot && (
-                  <div className="mb-0.5 flex items-center gap-1 text-[13px] font-semibold text-forest-600">
+                  <div className="mb-0.5 flex items-center gap-1 text-[13px] font-semibold text-brand-600">
                     <Clock className="h-3.5 w-3.5" />
                     <span>{item.timeSlot}</span>
                   </div>
                 )}
                 <Link
                   href={`/places/${item.placeSlug}`}
-                  className="line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 transition-colors hover:text-forest-700"
+                  className="line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 transition-colors hover:text-brand-700"
                 >
                   {item.placeName}
                 </Link>
@@ -73,7 +73,7 @@ export function TripTimeline({ items }: { items: TripPlaceItem[] }) {
                       href={item.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full bg-forest-50 px-3 py-1.5 text-[13px] font-semibold text-forest-700 transition-colors hover:bg-forest-100"
+                      className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1.5 text-[13px] font-semibold text-brand-700 transition-colors hover:bg-brand-100"
                     >
                       <Navigation className="h-3.5 w-3.5" />
                       เปิดแผนที่

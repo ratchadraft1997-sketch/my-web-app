@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Category } from "@/types/database";
+import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CategoryIcon } from "@/components/places/CategoryIcon";
 
 interface CategoryFilterProps {
   categories: Category[];
@@ -36,11 +38,11 @@ export function CategoryFilter({
         className={cn(
           "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-all active:scale-95",
           selectedCategory === "all" || !selectedCategory
-            ? "bg-forest-700 text-white shadow-md shadow-forest-900/20"
-            : "bg-white text-slate-700 ring-1 ring-sand-dark hover:bg-forest-50"
+            ? "bg-brand-50 text-brand-800 ring-2 ring-brand-500"
+            : "bg-white text-slate-700 ring-1 ring-sand-dark hover:bg-brand-50"
         )}
       >
-        <span>🌟</span>
+        <Sparkles className="h-4 w-4 text-brand-500" fill="#d9ebff" />
         <span>ทั้งหมด</span>
       </Link>
 
@@ -53,11 +55,11 @@ export function CategoryFilter({
             className={cn(
               "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-all active:scale-95",
               isSelected
-                ? "bg-forest-700 text-white shadow-md shadow-forest-900/20"
-                : "bg-white text-slate-700 ring-1 ring-sand-dark hover:bg-forest-50"
+                ? "bg-brand-50 text-brand-800 ring-2 ring-brand-500"
+                : "bg-white text-slate-700 ring-1 ring-sand-dark hover:bg-brand-50"
             )}
           >
-            <span>{cat.icon}</span>
+            <CategoryIcon slug={cat.slug} size="sm" />
             <span>{cat.name}</span>
           </Link>
         );

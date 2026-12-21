@@ -3,31 +3,31 @@
 @theme {
   --font-sans: var(--font-thai), ui-sans-serif, system-ui, -apple-system, "Noto Sans Thai", sans-serif;
 
-  /* Forest green — waterfalls & mountains */
-  --color-forest-50: #eef7f1;
-  --color-forest-100: #d6ecdd;
-  --color-forest-200: #aed8bd;
-  --color-forest-300: #7dbd96;
-  --color-forest-400: #4e9d70;
-  --color-forest-500: #2f8155;
-  --color-forest-600: #1f6844;
-  --color-forest-700: #185338;
-  --color-forest-800: #14432e;
-  --color-forest-900: #0f3424;
-  --color-forest-950: #072016;
+  /* Brand blue — sky & sea */
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #bcdcff;
+  --color-brand-300: #8ec5ff;
+  --color-brand-400: #59a5fb;
+  --color-brand-500: #3385f5;
+  --color-brand-600: #1d6ae8;
+  --color-brand-700: #1656d6;
+  --color-brand-800: #1846ad;
+  --color-brand-900: #193f88;
+  --color-brand-950: #142853;
 
-  /* Warm neutrals */
-  --color-cream: #fbf8f1;
-  --color-sand: #f3ecdd;
-  --color-sand-dark: #e6dcc6;
+  /* Light neutrals */
+  --color-cream: #f6f9fd;
+  --color-sand: #eaf2fb;
+  --color-sand-dark: #d9e6f4;
 
   /* Accent */
   --color-sun: #e8a33d;
 }
 
 :root {
-  --background: #fbf8f1;
-  --foreground: #1c2a22;
+  --background: #f6f9fd;
+  --foreground: #0f1f3a;
 }
 
 * {

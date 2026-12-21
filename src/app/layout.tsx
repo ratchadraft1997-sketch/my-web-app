@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f1",
+  themeColor: "#f6f9fd",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -39,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th" className={`h-full ${thaiFont.variable}`}>
-      <body className="flex min-h-full flex-col bg-cream font-sans text-slate-900 antialiased selection:bg-forest-100 selection:text-forest-900">
+      <body className="flex min-h-full flex-col bg-cream font-sans text-slate-900 antialiased selection:bg-brand-100 selection:text-brand-900">
         <Header />
         <main className="mx-auto w-full max-w-md flex-1 px-4 pb-28 sm:max-w-lg md:max-w-2xl">
           {children}

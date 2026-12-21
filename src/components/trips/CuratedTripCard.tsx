@@ -11,9 +11,9 @@ export function CuratedTripCard({ trip }: CuratedTripCardProps) {
   return (
     <Link
       href={`/trips/${trip.id}`}
-      className="group block overflow-hidden rounded-[1.75rem] bg-white shadow-[0_8px_28px_-14px_rgba(20,67,46,0.45)] ring-1 ring-sand-dark/50 transition-all hover:-translate-y-0.5 active:scale-[0.99]"
+      className="group block overflow-hidden rounded-[1.75rem] bg-white shadow-[0_8px_28px_-14px_rgba(30,64,175,0.45)] ring-1 ring-sand-dark/50 transition-all hover:-translate-y-0.5 active:scale-[0.99]"
     >
-      <div className="relative h-60 w-full overflow-hidden bg-gradient-to-br from-forest-600 to-forest-900">
+      <div className="relative h-60 w-full overflow-hidden bg-gradient-to-br from-brand-600 to-brand-900">
         <Image
           src={trip.coverImage}
           alt={trip.title}
@@ -21,11 +21,11 @@ export function CuratedTripCard({ trip }: CuratedTripCardProps) {
           sizes="(max-width: 768px) 100vw, 500px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/10 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/10 to-black/10" />
 
         <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest-900 backdrop-blur-md">
-            <Clock className="h-3.5 w-3.5 text-forest-600" />
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-900 backdrop-blur-md">
+            <Clock className="h-3.5 w-3.5 text-brand-600" />
             {trip.duration}
           </span>
           {trip.estimatedBudget && (
@@ -53,13 +53,13 @@ export function CuratedTripCard({ trip }: CuratedTripCardProps) {
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-slate-700">
           {trip.items.map((item, index) => (
             <li key={item.id} className="flex items-center gap-1.5">
-              {index > 0 && <span aria-hidden className="text-forest-300">→</span>}
+              {index > 0 && <span aria-hidden className="text-brand-300">→</span>}
               <span className="max-w-[9rem] truncate">{item.placeName.split("(")[0].trim()}</span>
             </li>
           ))}
         </ol>
 
-        <div className="flex items-center justify-between border-t border-sand pt-3 text-sm font-semibold text-forest-700">
+        <div className="flex items-center justify-between border-t border-sand pt-3 text-sm font-semibold text-brand-700">
           <span>ดูแผนเที่ยวและนำทาง</span>
           <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </div>

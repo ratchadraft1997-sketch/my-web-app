@@ -40,8 +40,8 @@ export function VibeFilter({ selectedVibe }: VibeFilterProps) {
         className={cn(
           "rounded-full border px-3.5 py-2 text-sm font-semibold transition-all",
           !selectedVibe
-            ? "border-forest-700 bg-forest-700 text-white"
-            : "border-sand-dark bg-white text-slate-700 hover:bg-forest-50"
+            ? "border-brand-700 bg-brand-700 text-white"
+            : "border-sand-dark bg-white text-slate-700 hover:bg-brand-50"
         )}
       >
         ทุกสไตล์
@@ -55,8 +55,8 @@ export function VibeFilter({ selectedVibe }: VibeFilterProps) {
             className={cn(
               "rounded-full border px-3.5 py-2 text-sm font-semibold transition-all",
               isSelected
-                ? "border-forest-700 bg-forest-700 text-white"
-                : "border-sand-dark bg-white text-slate-700 hover:bg-forest-50"
+                ? "border-brand-700 bg-brand-700 text-white"
+                : "border-sand-dark bg-white text-slate-700 hover:bg-brand-50"
             )}
           >
             {vibe}

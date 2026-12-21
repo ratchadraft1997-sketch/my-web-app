@@ -13,15 +13,15 @@ export function Header() {
         >
           <AppLogo size={36} />
           <span className="leading-tight">
-            <span className="block text-[15px] font-bold text-forest-900">เที่ยวนครนายก</span>
-            <span className="block text-xs font-medium text-forest-600/80">Nakhon Nayok Trip</span>
+            <span className="block text-[15px] font-bold text-brand-900">เที่ยวนครนายก</span>
+            <span className="block text-xs font-medium text-brand-600/80">Nakhon Nayok Trip</span>
           </span>
         </Link>
 
         <Link
           href="/places"
           aria-label="ค้นหาสถานที่"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-forest-700 shadow-sm ring-1 ring-sand-dark/70 transition-colors hover:bg-forest-50"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-700 shadow-sm ring-1 ring-sand-dark/70 transition-colors hover:bg-brand-50"
         >
           <Search className="h-[18px] w-[18px]" />
         </Link>

@@ -16,6 +16,7 @@ import {
 import { getPlaceBySlug } from "@/lib/services/places";
 import { EmergencyContacts } from "@/components/safety/EmergencyContacts";
 import { FavoriteButton } from "@/components/places/FavoriteButton";
+import { CategoryIcon } from "@/components/places/CategoryIcon";
 
 interface PlaceDetailPageProps {
   params: Promise<{
@@ -90,7 +91,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
     <div className="space-y-6 pb-28">
       {/* Hero */}
       <section className="relative -mx-4 sm:mx-0 sm:mt-4">
-        <div className="relative h-[22rem] w-full overflow-hidden bg-gradient-to-br from-forest-600 to-forest-900 sm:h-[26rem] sm:rounded-[2rem]">
+        <div className="relative h-[22rem] w-full overflow-hidden bg-gradient-to-br from-brand-600 to-brand-900 sm:h-[26rem] sm:rounded-[2rem]">
           <Image
             src={place.cover_image}
             alt={place.name}
@@ -100,13 +101,13 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
             sizes="(max-width: 768px) 100vw, 800px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-forest-950/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-brand-950/90" />
 
           <div className="absolute inset-x-4 top-4 flex items-center justify-between">
             <Link
               href="/places"
               aria-label="กลับไปหน้าสำรวจ"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-forest-900 shadow-md backdrop-blur-md transition-colors hover:bg-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-brand-900 shadow-md backdrop-blur-md transition-colors hover:bg-white"
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
@@ -116,8 +117,8 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           <div className="absolute inset-x-5 bottom-5 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               {place.category && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest-900">
-                  <span aria-hidden>{place.category.icon}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-900">
+                  <CategoryIcon slug={place.category.slug} size="sm" />
                   <span>{place.category.name}</span>
                 </span>
               )}
@@ -129,7 +130,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                 </span>
               )}
               {place.crowd_level && (
-                <span className="rounded-full bg-forest-600/90 px-3 py-1 text-xs font-semibold text-white">
+                <span className="rounded-full bg-brand-600/90 px-3 py-1 text-xs font-semibold text-white">
                   {place.crowd_level}
                 </span>
               )}
@@ -153,7 +154,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                 href={place.image_credit.source_url}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-forest-700 underline underline-offset-2"
+                className="font-medium text-brand-700 underline underline-offset-2"
               >
                 {place.image_credit.author} · Wikimedia Commons
               </a>
@@ -179,7 +180,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                       href={place.google_maps_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-forest-700 underline underline-offset-2"
+                      className="font-medium text-brand-700 underline underline-offset-2"
                     >
                       ดูภาพสถานที่จริงบน Google Maps
                     </a>
@@ -197,7 +198,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                 href={place.data_source_url}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-forest-700 underline underline-offset-2"
+                className="font-medium text-brand-700 underline underline-offset-2"
               >
                 OpenStreetMap contributors
               </a>
@@ -211,7 +212,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
         {quickFacts.map(({ icon: Icon, label, value }) => (
           <div key={label} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand-dark/60">
             <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-              <Icon className="h-4 w-4 text-forest-600" />
+              <Icon className="h-4 w-4 text-brand-600" />
               {label}
             </div>
             <div className="mt-1 text-[15px] font-semibold leading-snug text-slate-900">{value}</div>
@@ -220,23 +221,23 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
       </section>
 
       {place.highlight && (
-        <section className="flex items-start gap-3 rounded-3xl bg-forest-800 p-5 text-white">
+        <section className="flex items-start gap-3 rounded-3xl bg-brand-800 p-5 text-white">
           <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-sun" />
           <div>
-            <div className="text-sm font-semibold text-forest-100">ไฮไลท์ของที่นี่</div>
+            <div className="text-sm font-semibold text-brand-100">ไฮไลท์ของที่นี่</div>
             <p className="mt-1 text-[15px] leading-relaxed">{place.highlight}</p>
           </div>
         </section>
       )}
 
       <section className="space-y-2">
-        <h2 className="text-xl font-bold text-forest-950">เกี่ยวกับสถานที่</h2>
+        <h2 className="text-xl font-bold text-brand-950">เกี่ยวกับสถานที่</h2>
         <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-700">
           {place.description}
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           {vibeTags.map((tag) => (
-            <span key={tag} className="rounded-full bg-forest-50 px-3 py-1 text-[13px] font-medium text-forest-800">
+            <span key={tag} className="rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-brand-800">
               #{tag}
             </span>
           ))}
@@ -244,10 +245,10 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-forest-950">วางแผนการไป</h2>
+        <h2 className="text-xl font-bold text-brand-950">วางแผนการไป</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-sand p-4">
-            <div className="text-sm font-semibold text-forest-900">🌤️ อากาศ</div>
+            <div className="text-sm font-semibold text-brand-900">🌤️ อากาศ</div>
             <p className="mt-1 text-sm leading-relaxed text-slate-700">{weatherSummary}</p>
           </div>
           <div className="rounded-2xl bg-amber-50 p-4">
@@ -266,10 +267,10 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-forest-950">แวะต่อใกล้ ๆ</h2>
+        <h2 className="text-xl font-bold text-brand-950">แวะต่อใกล้ ๆ</h2>
         <div className="flex flex-wrap gap-2">
           {nearbyHighlights.map((item) => (
-            <span key={item} className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-forest-800 ring-1 ring-forest-200">
+            <span key={item} className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-brand-800 ring-1 ring-brand-200">
               {item}
             </span>
           ))}
@@ -278,7 +279,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
           {nearbyRecommendations.map((item) => (
             <div key={`${item.name}-${item.kind}`} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand-dark/60">
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-forest-700">{item.kind}</span>
+                <span className="font-semibold text-brand-700">{item.kind}</span>
                 <span className="text-slate-500">{item.distance}</span>
               </div>
               <div className="mt-1.5 text-[15px] font-semibold text-slate-900">{item.name}</div>
@@ -289,21 +290,21 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-forest-950">ข้อมูลติดต่อและที่ตั้ง</h2>
+        <h2 className="text-xl font-bold text-brand-950">ข้อมูลติดต่อและที่ตั้ง</h2>
         <div className="divide-y divide-sand rounded-3xl bg-white px-5 shadow-sm ring-1 ring-sand-dark/60">
           {place.phone && (
             <div className="flex items-start gap-3 py-4">
-              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-forest-600" />
+              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
               <div>
                 <span className="block text-xs text-slate-500">เบอร์โทรศัพท์</span>
-                <a href={`tel:${place.phone}`} className="text-[15px] font-semibold text-forest-700 hover:underline">
+                <a href={`tel:${place.phone}`} className="text-[15px] font-semibold text-brand-700 hover:underline">
                   {place.phone}
                 </a>
               </div>
             </div>
           )}
           <div className="flex items-start gap-3 py-4">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-forest-600" />
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
             <div>
               <span className="block text-xs text-slate-500">ที่อยู่</span>
               <span className="text-[15px] font-semibold text-slate-800">
@@ -335,7 +336,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-forest-700 text-base font-semibold text-white shadow-[0_12px_30px_-10px_rgba(7,32,22,0.7)] transition-colors hover:bg-forest-800 active:scale-[0.99]"
+              className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-700 text-base font-semibold text-white shadow-[0_12px_30px_-10px_rgba(15,30,70,0.7)] transition-colors hover:bg-brand-800 active:scale-[0.99]"
             >
               <Navigation className="h-5 w-5" />
               นำทางด้วย Google Maps

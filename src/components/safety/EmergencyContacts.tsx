@@ -30,11 +30,11 @@ export function EmergencyContacts({ compact = false }: { compact?: boolean }) {
     <section className={compact ? "" : "rounded-3xl border border-rose-100 bg-rose-50/60 p-5 shadow-xs"} aria-labelledby="emergency-heading">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h2 id="emergency-heading" className="text-base font-bold text-forest-950">ติดต่อฉุกเฉิน</h2>
+          <h2 id="emergency-heading" className="text-base font-bold text-brand-950">ติดต่อฉุกเฉิน</h2>
           <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">หากมีอันตราย โทรได้ทันที พร้อมแจ้งตำแหน่งหรือพิกัด Google Maps</p>
         </div>
         {!compact && (
-          <Link href="/places?category=hospitals" className="shrink-0 text-[13px] font-semibold text-forest-700 hover:underline">
+          <Link href="/places?category=hospitals" className="shrink-0 text-[13px] font-semibold text-brand-700 hover:underline">
             หา รพ. ใกล้ฉัน
           </Link>
         )}
