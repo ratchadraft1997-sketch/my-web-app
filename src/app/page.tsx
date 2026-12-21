@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Search, Fuel, Hospital, Route } from "lucide-react";
+import { ChevronRight, Search, Fuel, Hospital, MapPin, Route } from "lucide-react";
 import { getCategories } from "@/lib/services/categories";
 import { getPlaces } from "@/lib/services/places";
 import { getCuratedTrips } from "@/lib/services/trips";
@@ -48,8 +48,11 @@ export default async function HomePage() {
   return (
     <div className="space-y-9 pb-4">
       {/* Hero */}
-      <section className="relative -mx-4 overflow-hidden sm:mx-0 sm:mt-4 sm:rounded-[2rem]">
-        <div className="relative h-[26rem] w-full sm:h-[28rem]">
+      <section className="-mx-4 sm:mx-0 sm:mt-4">
+        <Link
+          href="/places/ka-ang-waterfall"
+          className="relative block h-[19rem] w-full overflow-hidden bg-gradient-to-br from-forest-600 to-forest-900 sm:h-[22rem] sm:rounded-[2rem]"
+        >
           <Image
             src="/places/ka-ang-waterfall.jpg"
             alt="น้ำตกกะอาง นครนายก"
@@ -59,36 +62,39 @@ export default async function HomePage() {
             sizes="(max-width: 768px) 100vw, 672px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/40 via-forest-950/10 to-forest-950/90" />
-        </div>
-
-        <div className="absolute inset-x-0 bottom-0 space-y-4 p-5 pb-6">
-          <span className="inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
-            ห่างกรุงเทพฯ เพียง 2 ชั่วโมง
+          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent via-40% to-transparent" />
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest-900 shadow-sm backdrop-blur-md">
+            <MapPin className="h-3.5 w-3.5 text-forest-600" />
+            น้ำตกกะอาง · อ.บ้านนา
           </span>
-          <h1 className="text-[2rem] font-bold leading-[1.2] text-white drop-shadow sm:text-4xl">
-            น้ำตก ขุนเขา
-            <br />
-            <span className="text-sun">และคาเฟ่ริมธาร</span>
-          </h1>
-          <p className="max-w-sm text-[15px] leading-relaxed text-white/90">
-            วางแผนทริปนครนายกของคุณ ค้นหาที่เที่ยว ดูเส้นทางแนะนำ แล้วออกเดินทางได้เลย
-          </p>
+          {heroCredit && (
+            <span className="absolute bottom-10 right-3 rounded-full bg-black/35 px-2.5 py-0.5 text-xs text-white/90 backdrop-blur-sm">
+              ภาพ: {heroCredit.author} · {heroCredit.license}
+            </span>
+          )}
+        </Link>
 
+        <div className="relative z-10 -mt-7 px-4 sm:px-6">
           <Link
             href="/places"
-            className="flex h-13 items-center gap-3 rounded-full bg-white px-5 text-[15px] text-slate-400 shadow-lg transition-transform active:scale-[0.99]"
+            className="flex h-14 items-center gap-3 rounded-full bg-white px-5 text-[15px] text-slate-400 shadow-[0_12px_30px_-12px_rgba(20,67,46,0.55)] ring-1 ring-sand-dark/60 transition-transform active:scale-[0.99]"
           >
             <Search className="h-5 w-5 text-forest-600" />
             <span>อยากไปเที่ยวที่ไหนดี?</span>
           </Link>
         </div>
 
-        {heroCredit && (
-          <span className="absolute right-3 top-3 rounded-full bg-black/30 px-2.5 py-0.5 text-xs text-white/85 backdrop-blur-sm">
-            ภาพ: {heroCredit.author} · {heroCredit.license}
-          </span>
-        )}
+        <div className="space-y-2 px-4 pt-6 sm:px-2">
+          <p className="text-sm font-semibold text-forest-600">ห่างกรุงเทพฯ เพียง 2 ชั่วโมง</p>
+          <h1 className="text-[2rem] font-bold leading-[1.2] text-forest-950 sm:text-4xl">
+            น้ำตก ขุนเขา
+            <br />
+            <span className="text-forest-600">และคาเฟ่ริมธาร</span>
+          </h1>
+          <p className="max-w-md text-[15px] leading-relaxed text-slate-600">
+            วางแผนทริปนครนายกของคุณ ค้นหาที่เที่ยว ดูเส้นทางแนะนำ แล้วออกเดินทางได้เลย
+          </p>
+        </div>
       </section>
 
       {/* Categories */}
