@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,13 +11,13 @@ import {
   Ticket,
   Phone,
   Navigation,
-  Sparkles,
-  ExternalLink,
+  type LucideIcon,
 } from "lucide-react";
 import { getPlaceBySlug } from "@/lib/services/places";
 import { EmergencyContacts } from "@/components/safety/EmergencyContacts";
 import { FavoriteButton } from "@/components/places/FavoriteButton";
-import { CategoryIcon } from "@/components/places/CategoryIcon";
+import { getCategoryVisual } from "@/components/places/CategoryIcon";
+import { DistanceFact } from "@/components/location/PlaceDistance";
 
 interface PlaceDetailPageProps {
   params: Promise<{
@@ -84,18 +85,25 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
   // สถานีตำรวจไม่มีค่าเข้าชมและไม่ต้องวางแผนการไปแบบที่เที่ยว
   const isPoliceStation = place.category?.slug === "police";
-  const quickFacts = [
-    { icon: Clock, label: "เวลาเปิด", value: place.opening_hours || "เปิดทุกวัน" },
+  const quickFacts: { icon: LucideIcon; label: string; value: ReactNode; color: string }[] = [
+    { icon: Clock, label: "เวลาเปิด-ปิด", value: place.opening_hours || "เปิดทุกวัน", color: "#16a34a" },
     ...(isPoliceStation
       ? []
-      : [{ icon: Ticket, label: "ค่าเข้าชม", value: place.fee || "ไม่มีค่าเข้าชม" }]),
+      : [{ icon: Ticket, label: "ค่าเข้าชม", value: place.fee || "ไม่มีค่าเข้าชม", color: "#7c3aed" }]),
+    {
+      icon: MapPin,
+      label: "ระยะทาง",
+      value: <DistanceFact lat={place.latitude} lng={place.longitude} />,
+      color: "#9333ea",
+    },
   ];
+  const categoryVisual = getCategoryVisual(place.category?.slug);
 
   return (
     <div className="space-y-6 pb-28">
       {/* Hero */}
-      <section className="relative -mx-4 sm:mx-0 sm:mt-4">
-        <div className="relative h-[22rem] w-full overflow-hidden bg-gradient-to-br from-brand-600 to-brand-900 sm:h-[26rem] sm:rounded-[2rem]">
+      <section className="-mx-4 sm:mx-0">
+        <div className="relative h-[19rem] w-full overflow-hidden bg-gradient-to-br from-brand-600 to-brand-900 sm:mt-4 sm:h-[24rem] sm:rounded-[2rem]">
           <Image
             src={place.cover_image}
             alt={place.name}
@@ -105,52 +113,54 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
             sizes="(max-width: 768px) 100vw, 800px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-brand-950/90" />
-
-          <div className="absolute inset-x-4 top-4 flex items-center justify-between">
+          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/30 to-transparent" />
+          <div className="absolute inset-x-4 top-[max(1rem,env(safe-area-inset-top))] flex items-center justify-between">
             <Link
               href="/places"
-              aria-label="กลับไปหน้าสำรวจ"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-brand-900 shadow-md backdrop-blur-md transition-colors hover:bg-white"
+              aria-label="กลับไปหน้าสถานที่"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow-md transition-colors hover:bg-white"
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
-            <FavoriteButton place={place} />
+            <FavoriteButton place={place} variant="icon" />
           </div>
+        </div>
 
-          <div className="absolute inset-x-5 bottom-5 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {place.category && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-900">
-                  <CategoryIcon slug={place.category.slug} size="sm" />
-                  <span>{place.category.name}</span>
-                </span>
-              )}
+        <div className="relative z-10 -mt-7 rounded-t-[2rem] bg-cream px-4 pt-5 sm:px-6">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <h1 className="text-[1.6rem] font-bold leading-tight text-brand-950">{place.name}</h1>
               {place.rating > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
-                  <Star className="h-3.5 w-3.5 fill-sun text-sun" />
-                  {place.rating.toFixed(1)}
-                  <span className="font-normal text-white/70">({place.review_count})</span>
+                <div className="flex items-center gap-1 text-sm">
+                  <Star className="h-4 w-4 fill-sun text-sun" />
+                  <span className="font-bold text-slate-900">{place.rating.toFixed(1)}</span>
+                  <span className="text-slate-500">
+                    ({place.review_count.toLocaleString("th-TH")} รีวิว)
+                  </span>
+                </div>
+              )}
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1.5 pt-1">
+              {place.category && (
+                <span
+                  className="rounded-full px-3 py-1 text-xs font-semibold"
+                  style={{ backgroundColor: categoryVisual.fill, color: categoryVisual.color }}
+                >
+                  {place.category.name}
                 </span>
               )}
               {place.crowd_level && (
-                <span className="rounded-full bg-brand-600/90 px-3 py-1 text-xs font-semibold text-white">
+                <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
                   {place.crowd_level}
                 </span>
               )}
             </div>
-            <h1 className="text-[1.75rem] font-bold leading-tight text-white drop-shadow-md sm:text-3xl">
-              {place.name}
-            </h1>
-            <div className="flex items-center gap-1 text-sm text-white/85">
-              <MapPin className="h-4 w-4" />
-              <span>อ.{place.district || "เมืองนครนายก"} จ.นครนายก</span>
-            </div>
           </div>
-        </div>
-
+          {place.highlight && (
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{place.highlight}</p>
+          )}
         {/* Credits */}
-        <div className="space-y-0.5 px-4 pt-2 text-right text-xs text-slate-500 sm:px-0">
+        <div className="space-y-0.5 pt-3 text-xs text-slate-500">
           {place.image_credit ? (
             <p>
               ภาพโดย{" "}
@@ -209,30 +219,23 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
             </p>
           )}
         </div>
+        </div>
       </section>
 
       {/* Quick facts */}
-      <section className={`grid gap-3 ${quickFacts.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
-        {quickFacts.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand-dark/60">
+      <section className={`grid gap-2.5 ${quickFacts.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+        {quickFacts.map(({ icon: Icon, label, value, color }) => (
+          <div key={label} className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-sand-dark/60">
             <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-              <Icon className="h-4 w-4 text-brand-600" />
+              <Icon className="h-4 w-4 shrink-0" style={{ color }} />
               {label}
             </div>
-            <div className="mt-1 text-[15px] font-semibold leading-snug text-slate-900">{value}</div>
+            <div className="mt-1 line-clamp-4 text-[13px] font-semibold leading-snug text-slate-900">
+              {value}
+            </div>
           </div>
         ))}
       </section>
-
-      {place.highlight && (
-        <section className="flex items-start gap-3 rounded-3xl bg-brand-800 p-5 text-white">
-          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-sun" />
-          <div>
-            <div className="text-sm font-semibold text-brand-100">ไฮไลท์ของที่นี่</div>
-            <p className="mt-1 text-[15px] leading-relaxed">{place.highlight}</p>
-          </div>
-        </section>
-      )}
 
       <section className="space-y-2">
         <h2 className="text-xl font-bold text-brand-950">เกี่ยวกับสถานที่</h2>
@@ -335,22 +338,22 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
       <EmergencyContacts compact />
 
-      {directionsUrl && (
-        <div className="bottom-safe pointer-events-none fixed inset-x-0 z-30 px-4">
-          <div className="mx-auto max-w-md sm:max-w-lg md:max-w-2xl">
+      <div className="bottom-safe pointer-events-none fixed inset-x-0 z-30 px-4">
+        <div className="pointer-events-auto mx-auto flex max-w-md gap-3 sm:max-w-lg md:max-w-2xl">
+          <FavoriteButton place={place} variant="bar" />
+          {directionsUrl && (
             <a
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-700 text-base font-semibold text-white shadow-[0_12px_30px_-10px_rgba(15,30,70,0.7)] transition-colors hover:bg-brand-800 active:scale-[0.99]"
+              className="flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-brand-600 text-base font-semibold text-white shadow-[0_12px_30px_-10px_rgba(15,30,70,0.7)] transition-colors hover:bg-brand-700 active:scale-[0.99]"
             >
-              <Navigation className="h-5 w-5" />
-              นำทางด้วย Google Maps
-              <ExternalLink className="h-4 w-4 opacity-80" />
+              <Navigation className="h-5 w-5" fill="currentColor" />
+              นำทาง
             </a>
-          </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, House, Map as MapIcon } from "lucide-react";
+import { CloudSun, House, MapPin, Map as MapIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -12,14 +12,19 @@ const NAV_ITEMS = [
     icon: House,
   },
   {
-    label: "สำรวจ",
+    label: "สถานที่",
     href: "/places",
-    icon: Compass,
+    icon: MapPin,
   },
   {
     label: "เที่ยวแนะนำ",
     href: "/trips",
     icon: MapIcon,
+  },
+  {
+    label: "อากาศ",
+    href: "/weather",
+    icon: CloudSun,
   },
 ];
 

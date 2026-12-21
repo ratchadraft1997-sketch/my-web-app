@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 import { Heart } from "lucide-react";
 import { Place } from "@/types/database";
 
@@ -42,7 +42,14 @@ function getServerFavoritesSnapshot(): string[] {
   return EMPTY_FAVORITES;
 }
 
-export function FavoriteButton({ place }: { place: Place }) {
+export function FavoriteButton({
+  place,
+  variant = "pill",
+}: {
+  place: Place;
+  /** pill: label + heart, icon: round heart only, bar: full-width bottom bar button */
+  variant?: "pill" | "icon" | "bar";
+}) {
   const favorites = useSyncExternalStore(
     subscribeFavorites,
     getFavoritesSnapshot,
@@ -50,7 +57,9 @@ export function FavoriteButton({ place }: { place: Place }) {
   );
   const isFavorite = favorites.includes(place.slug);
 
-  const toggleFavorite = () => {
+  const toggleFavorite = (e: MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     if (typeof window === "undefined") return;
 
     try {
@@ -66,18 +75,56 @@ export function FavoriteButton({ place }: { place: Place }) {
     }
   };
 
+  const heart = (
+    <Heart
+      className={`h-5 w-5 ${isFavorite ? "fill-rose-500 text-rose-500" : "text-slate-500"}`}
+    />
+  );
+  const label = isFavorite ? "บันทึกไว้แล้ว" : "บันทึก";
+
+  if (variant === "icon") {
+    return (
+      <button
+        type="button"
+        onClick={toggleFavorite}
+        aria-label={label}
+        aria-pressed={isFavorite}
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 shadow-md transition-transform active:scale-90"
+      >
+        {heart}
+      </button>
+    );
+  }
+
+  if (variant === "bar") {
+    return (
+      <button
+        type="button"
+        onClick={toggleFavorite}
+        aria-pressed={isFavorite}
+        className={`flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-white text-base font-semibold ring-2 transition-colors ${
+          isFavorite ? "text-rose-700 ring-rose-200" : "text-brand-700 ring-brand-200 hover:bg-brand-50"
+        }`}
+      >
+        {heart}
+        <span>{label}</span>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
       onClick={toggleFavorite}
+      aria-pressed={isFavorite}
       className={`inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-md backdrop-blur-md transition-all ${
         isFavorite
           ? "bg-rose-50 text-rose-700"
           : "bg-white/90 text-slate-800 hover:bg-white"
       }`}
     >
-      <Heart className={`h-4 w-4 ${isFavorite ? "fill-rose-500 text-rose-500" : "text-slate-500"}`} />
-      <span>{isFavorite ? "บันทึกไว้แล้ว" : "บันทึก"}</span>
+      {heart}
+      <span>{label}</span>
     </button>
   );
 }

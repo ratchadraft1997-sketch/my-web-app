@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import { Compass, SearchX } from "lucide-react";
+import { SearchX } from "lucide-react";
 import { getPlaces } from "@/lib/services/places";
 import { getCategories } from "@/lib/services/categories";
-import { PlaceCard } from "@/components/places/PlaceCard";
+import { PlaceRowCard } from "@/components/places/PlaceRowCard";
+import { LocationButton } from "@/components/location/LocationButton";
 import { CategoryFilter } from "@/components/places/CategoryFilter";
 import { PlaceSearchBar } from "@/components/places/PlaceSearchBar";
 
@@ -31,22 +32,13 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
   ]);
 
   return (
-    <div className="space-y-5 py-5">
+    <div className="space-y-4 py-5">
       {/* Page Header */}
-      <div className="space-y-1">
-        <div className="flex items-center gap-1.5 text-sm font-semibold text-brand-600">
-          <Compass className="h-4 w-4" />
-          <span>สำรวจนครนายก</span>
-        </div>
-        <h1 className="text-[1.75rem] font-bold leading-tight text-brand-950">
-          {category && category !== "all"
-            ? categories.find((c) => c.slug === category)?.name || "สถานที่ท่องเที่ยว"
-            : "สถานที่ท่องเที่ยวทั้งหมด"}
-        </h1>
-        <p className="text-[15px] text-slate-600">
-          ค้นพบจุดเช็คอินธรรมชาติ คาเฟ่ และวัฒนธรรมในนครนายก
-        </p>
-      </div>
+      <h1 className="text-center text-xl font-bold text-brand-950">
+        {category && category !== "all"
+          ? categories.find((c) => c.slug === category)?.name || "สถานที่ท่องเที่ยว"
+          : "สถานที่ท่องเที่ยว"}
+      </h1>
 
       {/* Search Bar */}
       <Suspense fallback={<div className="h-13 w-full animate-pulse rounded-full bg-sand" />}>
@@ -59,20 +51,19 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
       </Suspense>
 
       {/* Results Header & Counter */}
-      <div className="flex items-center justify-between pt-2">
-        <span className="text-sm font-medium text-slate-600">
-          พบทั้งหมด <span className="text-brand-600 font-bold">{places.length}</span> แห่ง
-        </span>
-        {q && (
-          <span className="text-sm text-slate-500">{`คำค้นหา: "${q}"`}</span>
-        )}
+      <div className="flex items-start justify-between gap-3">
+        <div className="pt-1.5 text-sm text-slate-600">
+          พบ <span className="font-bold text-brand-600">{places.length}</span> สถานที่
+          {q && <span className="block text-xs text-slate-500">{`คำค้นหา: "${q}"`}</span>}
+        </div>
+        <LocationButton />
       </div>
 
       {/* Places List / Grid */}
       {places.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {places.map((place) => (
-            <PlaceCard key={place.id} place={place} />
+            <PlaceRowCard key={place.id} place={place} />
           ))}
         </div>
       ) : (

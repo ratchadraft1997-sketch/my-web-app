@@ -35,16 +35,26 @@ const FALLBACK: CategoryVisual = { Icon: MapPin, color: "#1d6ae8", fill: "#d9ebf
 
 const SIZES = { sm: "h-4 w-4", md: "h-6 w-6", lg: "h-8 w-8" } as const;
 
+export function getCategoryVisual(slug?: string | null): CategoryVisual {
+  return (slug && VISUALS[slug]) || FALLBACK;
+}
+
 export function CategoryIcon({
   slug,
   size = "md",
   className,
+  inverse = false,
 }: {
   slug?: string | null;
   size?: keyof typeof SIZES;
   className?: string;
+  /** white icon for use on a solid coloured background */
+  inverse?: boolean;
 }) {
-  const { Icon, color, fill } = (slug && VISUALS[slug]) || FALLBACK;
+  const visual = getCategoryVisual(slug);
+  const { Icon } = visual;
+  const color = inverse ? "#ffffff" : visual.color;
+  const fill = inverse ? "rgba(255,255,255,0.25)" : visual.fill;
   return (
     <Icon
       aria-hidden

@@ -1,8 +1,15 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { AppLogo } from "@/components/layout/AppLogo";
 
 export function Header() {
+  const pathname = usePathname();
+  // Home and place detail pages open with a full-bleed photo instead of the bar
+  if (pathname === "/" || /^\/places\/[^/]+$/.test(pathname)) return null;
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-sand-dark/60 bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-md items-center justify-between gap-2 px-4 sm:max-w-lg md:max-w-2xl">

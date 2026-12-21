@@ -8,7 +8,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/services/trips.test.ts"
+    "test": "tsx --test src/lib/services/trips.test.ts src/lib/services/weather.test.ts src/lib/geo.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.5",
